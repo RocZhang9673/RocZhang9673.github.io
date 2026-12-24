@@ -1,843 +1,115 @@
-<!doctype html>
-
-
-
-  
-
-
-<html class="theme-next mist use-motion" lang="zh-Hans">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
-
-
-
-
-  
-  
-  
-  
-
-  
-    
-    
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-    
-    
-    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
-  
-
-
-
-
-
-
-<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
-
-<link href="/css/main.css?v=5.1.0" rel="stylesheet" type="text/css" />
-
-
-  <meta name="keywords" content="roczhang" />
-
-
-
-
-  
-
-
-  <link rel="alternate" href="/atom.xml" title="Roc Zhang's Blog" type="application/atom+xml" />
-
-
-
-
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=5.1.0" />
-
-
-
-
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Touch for iOS 10 适配指南 · Roc Zhang’s Blog</title>
 <meta name="description" content="好不容易起个大早的居然就突然停电了，翻看到好久之前的 WWDC 学习笔记，想起来之前好像打算稍稍整理一下 3D Touch 相关内容的，趁着 MacBook 还有电顺手写一下。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://www.roczhang.com/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Roc Zhang’s Blog">
 <meta property="og:title" content="3D Touch for iOS 10 适配指南">
-<meta property="og:url" content="http://www.roczhang.com/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html">
-<meta property="og:site_name" content="Roc Zhang&#39;s Blog">
+<meta property="og:url" content="https://www.roczhang.com/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html">
 <meta property="og:description" content="好不容易起个大早的居然就突然停电了，翻看到好久之前的 WWDC 学习笔记，想起来之前好像打算稍稍整理一下 3D Touch 相关内容的，趁着 MacBook 还有电顺手写一下。">
-<meta property="og:image" content="http://i4.buimg.com/577817/330ac8dc3e144f43.png">
-<meta property="og:image" content="http://i2.buimg.com/577817/ee50a5a22bc56521.png">
 <meta property="article:published_time" content="2017-03-26T02:31:03.000Z">
-<meta property="article:modified_time" content="2018-11-10T07:02:11.560Z">
-<meta property="article:author" content="Roc Zhang">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://i4.buimg.com/577817/330ac8dc3e144f43.png">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Roc Zhang’s Blog">
+<link rel="icon" href="/assets/icon.svg">
+<script>try { if (localStorage.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('roll') } catch {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300..400&amp;display=swap&amp;text=%E4%B8%80%E4%B8%89%E4%B8%8B%E4%B8%AD%E4%B9%8B%E4%B9%A0%E4%BA%8B%E4%BA%8C%E5%8D%97%E5%9B%9B%E5%A4%A7%E5%AD%A6%E5%BC%8F%E6%88%91%E6%8C%87%E6%95%85%E6%97%85%E6%A8%A1%E7%9A%84%E7%AC%94%E8%AE%A1%E8%AE%B0%E8%AE%BE%E8%B6%8A%E8%B7%A8%E9%80%82%E9%85%8D%EF%BC%88%EF%BC%89%EF%BC%9A">
+<link rel="stylesheet" href="/assets/type.css">
+<link rel="stylesheet" href="/assets/style.css">
+<noscript><style>.js { display: none !important }</style></noscript>
+</head>
+<body class="post">
+<a class="skip" href="#main">Skip to content</a>
 
-
-
-<script type="text/javascript" id="hexo.configurations">
-  var NexT = window.NexT || {};
-  var CONFIG = {
-    root: '/',
-    scheme: 'Mist',
-    sidebar: {"position":"left","display":"post","offset":12,"offset_float":0,"b2t":false,"scrollpercent":false},
-    fancybox: true,
-    motion: true,
-    duoshuo: {
-      userId: 'undefined',
-      author: '博主'
-    },
-    algolia: {
-      applicationID: '',
-      apiKey: '',
-      indexName: '',
-      hits: {"per_page":10},
-      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
-    }
-  };
-</script>
-
-
-
-  <link rel="canonical" href="http://www.roczhang.com/3D-Touch-for-iOS-10-适配指南.html"/>
-
-
-
-
-
-  <title> 3D Touch for iOS 10 适配指南 | Roc Zhang's Blog </title>
-<meta name="generator" content="Hexo 4.2.1"></head>
-
-<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
-
-  
-
-
-
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  ga('create', 'UA-128981660-1', 'auto');
-  ga('send', 'pageview');
-</script>
-
-
-
-
-
-
-
-
-
-
-
-  
-  
+<header class="top slim"><a class="word" href="/">Roc Zhang’s Blog</a></header>
+<main>
+<article>
+  <section class="device">
     
-  
-
-  <div class="container sidebar-position-left page-post-detail ">
-    <div class="headband"></div>
-
-    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-wrapper">
-  <div class="site-meta ">
-    
-
-    <div class="custom-logo-site-title">
-      <a href="/"  class="brand" rel="start">
-        <span class="logo-line-before"><i></i></span>
-        <span class="site-title">Roc Zhang's Blog</span>
-        <span class="logo-line-after"><i></i></span>
-      </a>
-    </div>
-      
-        <h1 class="site-subtitle" itemprop="description"></h1>
-      
-  </div>
-
-  <div class="site-nav-toggle">
-    <button>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-    </button>
-  </div>
-</div>
-
-<nav class="site-nav">
-  
-
-  
-    <ul id="menu" class="menu">
-      
-        
-        <li class="menu-item menu-item-home">
-          <a href="/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
-            
-            首页
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-categories">
-          <a href="/categories" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-th"></i> <br />
-            
-            分类
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-archives">
-          <a href="/archives" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
-            
-            归档
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-me">
-          <a href="/me" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
-            
-            关于我
-          </a>
-        </li>
-      
-
-      
-    </ul>
-  
-
-  
+<nav class="tabs" aria-label="Main">
+  <a href="/">Home</a>
+  <a href="/archives/">Archive</a>
+  <a href="/me/">About</a>
+  <i></i>
+  <a class="opt" href="https://github.com/RocZhang9673">GitHub</a>
+  <a class="opt" href="/atom.xml">RSS</a>
 </nav>
-
-
-
- </div>
-    </header>
-
-    <main id="main" class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          <div id="content" class="content">
-            
-
-  <div id="posts" class="posts-expand">
-    
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-    <link itemprop="mainEntityOfPage" href="http://www.roczhang.com/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="Roc Zhang">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.png">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Roc Zhang's Blog">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h2 class="post-title" itemprop="name headline">
-            
-            
-              
-                3D Touch for iOS 10 适配指南
-              
-            
-          </h2>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2017-03-26T10:31:03+08:00">
-                2017-03-26
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-            <span class="post-category" >
-            
-              <span class="post-meta-divider">|</span>
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">分类于</span>
-              
-              
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/Code/" itemprop="url" rel="index">
-                    <span itemprop="name">Code</span>
-                  </a>
-                </span>
-
-                
-                
-              
-            </span>
-          
-
-          
-            
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count disqus-comment-count"
-                        data-disqus-identifier="3D-Touch-for-iOS-10-适配指南.html" itemprop="commentCount"></span>
-                </a>
-              </span>
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        <p>好不容易起个大早的居然就突然停电了，翻看到好久之前的 WWDC 学习笔记，想起来之前好像打算稍稍整理一下 3D Touch 相关内容的，趁着 MacBook 还有电顺手写一下。<br><a id="more"></a></p>
-<p>对应的是 WWDC 16 - Session 228。先记录 Session 上的相关内容。</p>
-<h1 id="Home-Screen-Quick-Actions"><a href="#Home-Screen-Quick-Actions" class="headerlink" title="Home Screen Quick Actions"></a>Home Screen Quick Actions</h1><p>这就是 iOS SpringBoard 上用力点按 App Icon 弹出的快捷操作菜单了。此类菜单分为两类，静态和动态。</p>
-<h2 id="Static"><a href="#Static" class="headerlink" title="Static"></a>Static</h2><p>静态 action 被定义在 app 的 info.plist 文件中。定义之后，用户在安装了你的 app 后就可以生效使用。例如：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div></pre></td><td class="code"><pre><div class="line">-UIApplicationShortcutItems</div><div class="line">--Item 0</div><div class="line">---UIApplicationShortcutItemType      String    com.company.app.XXX</div><div class="line">---UIApplicationShortcutItemTitle    String    New Chat</div><div class="line">---UIApplicationShortcutItemIconType  String    UIApplicationShortcutIconTypeMessage(system type)</div></pre></td></tr></table></figure>
+    <div class="screen lead">
+      <div class="facts"><span class="pic" aria-hidden="true" data-k="3D-Touch-for-iOS-10-适配指南" data-g="code"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#55595c" d="M6 1h11v1h-11zM4 2h2v1h-2zM17 2h2v1h-2zM3 3h1v1h-1zM19 3h1v1h-1zM3 4h1v1h-1zM19 4h1v1h-1zM2 5h1v1h-1zM20 5h1v1h-1zM2 6h1v1h-1zM20 6h1v1h-1zM2 7h1v1h-1zM20 7h1v1h-1zM2 8h1v1h-1zM20 8h1v1h-1zM2 9h1v1h-1zM20 9h1v1h-1zM2 10h1v1h-1zM20 10h1v1h-1zM2 11h1v1h-1zM20 11h1v1h-1zM2 12h1v1h-1zM20 12h1v1h-1zM2 13h1v1h-1zM20 13h1v1h-1zM2 14h1v1h-1zM20 14h1v1h-1zM2 15h1v1h-1zM12 15h16v1h-16zM2 16h1v1h-1zM11 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM10 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM10 18h1v1h-1zM29 18h1v1h-1zM2 19h1v1h-1zM10 19h1v1h-1zM29 19h1v1h-1zM2 20h1v1h-1zM10 20h1v1h-1zM29 20h1v1h-1zM2 21h1v1h-1zM10 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM11 22h1v1h-1zM28 22h1v1h-1zM2 23h1v1h-1zM12 23h16v1h-16zM2 24h1v1h-1zM20 24h1v1h-1zM2 25h1v1h-1zM20 25h1v1h-1zM3 26h1v1h-1zM19 26h1v1h-1zM3 27h1v1h-1zM19 27h1v1h-1zM4 28h2v1h-2zM17 28h2v1h-2zM6 29h11v1h-11z"/><path fill="#ffffff" d="M6 2h11v1h-11zM4 3h6v1h-6zM13 3h6v1h-6zM4 4h15v1h-15zM3 5h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM6 7h5v1h-5zM3 8h1v1h-1zM6 8h5v1h-5zM3 9h1v1h-1zM6 9h5v1h-5zM3 10h1v1h-1zM7 10h2v1h-2zM3 11h1v1h-1zM7 11h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM3 14h1v1h-1zM3 15h1v1h-1zM3 16h1v1h-1zM12 16h16v1h-16zM3 17h1v1h-1zM11 17h2v1h-2zM15 17h13v1h-13zM3 18h1v1h-1zM11 18h2v1h-2zM15 18h2v1h-2zM26 18h2v1h-2zM3 19h1v1h-1zM11 19h17v1h-17zM3 20h1v1h-1zM11 20h2v1h-2zM15 20h13v1h-13zM3 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM23 21h5v1h-5zM3 22h1v1h-1zM3 23h1v1h-1zM3 24h8v1h-8zM3 25h7v1h-7zM13 25h6v1h-6zM4 26h6v1h-6zM11 26h1v1h-1zM13 26h5v1h-5zM4 27h6v1h-6zM13 27h4v1h-4z"/><path fill="#979fa5" d="M10 3h3v1h-3zM17 18h9v1h-9zM17 21h6v1h-6zM10 25h3v1h-3zM10 26h1v1h-1zM12 26h1v1h-1zM10 27h3v1h-3z"/><path fill="#2f6bff" d="M4 5h1v1h-1zM13 5h6v1h-6zM14 6h5v1h-5zM18 7h1v1h-1zM18 8h1v1h-1zM18 9h1v1h-1zM14 10h5v1h-5zM14 11h5v1h-5zM14 12h5v1h-5zM4 13h1v1h-1zM13 13h6v1h-6zM4 14h1v1h-1zM13 14h6v1h-6zM4 15h1v1h-1zM9 15h3v1h-3zM4 16h1v1h-1zM9 16h2v1h-2zM4 17h1v1h-1zM4 18h5v1h-5zM4 19h1v1h-1zM4 20h1v1h-1zM13 20h2v1h-2zM4 21h1v1h-1zM13 21h2v1h-2zM4 22h5v1h-5zM4 23h5v1h-5z"/><path fill="#8f2600" d="M5 5h8v1h-8zM4 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM5 13h8v1h-8z"/><path fill="#d1d3d5" d="M19 5h1v1h-1zM19 6h1v1h-1zM19 7h1v1h-1zM19 8h1v1h-1zM19 9h1v1h-1zM19 10h1v1h-1zM19 11h1v1h-1zM19 12h1v1h-1zM19 13h1v1h-1zM19 14h1v1h-1zM28 17h1v1h-1zM28 18h1v1h-1zM28 19h1v1h-1zM28 20h1v1h-1zM28 21h1v1h-1zM12 22h16v1h-16zM11 24h9v1h-9zM19 25h1v1h-1zM18 26h1v1h-1zM17 27h2v1h-2zM6 28h11v1h-11z"/><path fill="#ff8a4c" d="M5 6h5v1h-5z"/><path fill="#ff5000" d="M10 6h2v1h-2zM5 7h1v1h-1zM11 7h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM11 9h1v1h-1zM5 10h2v1h-2zM9 10h3v1h-3zM5 11h2v1h-2zM8 11h4v1h-4zM13 17h2v1h-2zM13 18h2v1h-2z"/><path fill="#c43a00" d="M12 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM5 12h8v1h-8z"/><path fill="#8cc8ff" d="M14 7h4v1h-4zM14 8h4v1h-4zM14 9h4v1h-4zM5 15h4v1h-4zM5 16h4v1h-4zM5 17h4v1h-4zM5 19h4v1h-4zM5 20h4v1h-4zM5 21h4v1h-4z"/><path fill="#1c46b8" d="M5 14h8v1h-8zM9 17h1v1h-1zM9 18h1v1h-1zM9 19h1v1h-1zM9 20h1v1h-1zM9 21h1v1h-1zM9 22h2v1h-2zM9 23h3v1h-3z"/></svg></span><ul><li><time datetime="2017-03-26">2017.03.26</time></li><li><a href="/archives/#code">Code</a></li><li>1,548 words</li><li>2 photos</li></ul></div>
+      <div class="intro" id="main" tabindex="-1" lang="zh-Hans"><h1 class="l" data-roll="title"><span lang="zh-Hans">3D Touch for iOS 10 适配指南</span></h1><p>好不容易起个大早的居然就突然停电了，翻看到好久之前的 WWDC 学习笔记，想起来之前好像打算稍稍整理一下 3D Touch 相关内容的，趁着 MacBook 还有电顺手写一下。</p></div>
+    </div>
+  </section>
+  <div class="sheet">
+    <nav class="rail" aria-label="In this post" hidden><div class="in"></div></nav>
+    <div class="body">
+      <details class="toc"><summary>Contents</summary><ol><li class=""><a href="#Home-Screen-Quick-Actions" lang="en">Home Screen Quick Actions</a></li><li class="sub"><a href="#Static" lang="en">Static</a></li><li class="sub"><a href="#Dynamic" lang="en">Dynamic</a></li><li class="sub"><a href="#Handing" lang="en">Handing</a></li><li class="sub"><a href="#Best-Practices" lang="en">Best Practices</a></li><li class=""><a href="#Peek-amp-Pop" lang="en">Peek &amp; Pop</a></li><li class="sub"><a href="#Adding-Peek-amp-Pop-to-your-app" lang="en">Adding Peek &amp; Pop to your app</a></li><li class="sub"><a href="#Preview-quick-actions" lang="en">Preview quick actions</a></li><li class="sub"><a href="#Best-Practices-1" lang="en">Best Practices</a></li><li class=""><a href="#UIPreviewInteraction" lang="en">UIPreviewInteraction</a></li><li class=""><a href="#Low-Level-Force-API" lang="en">Low-Level Force API</a></li><li class=""><a href="#Others" lang="en">Others</a></li><li class="sub"><a href="#See-you" lang="en">See you</a></li></ol></details>
+      <div class="prose" lang="zh-Hans"><p>对应的是 WWDC 16 - Session 228。先记录 Session 上的相关内容。</p>
+<h2 id="Home-Screen-Quick-Actions"><a href="#Home-Screen-Quick-Actions" class="headerlink" title="Home Screen Quick Actions"></a>Home Screen Quick Actions</h2><p>这就是 iOS SpringBoard 上用力点按 App Icon 弹出的快捷操作菜单了。此类菜单分为两类，静态和动态。</p>
+<h3 id="Static"><a href="#Static" class="headerlink" title="Static"></a>Static</h3><p>静态 action 被定义在 app 的 info.plist 文件中。定义之后，用户在安装了你的 app 后就可以生效使用。例如：</p>
+<figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div></pre></td><td class="code"><pre><div class="line">-UIApplicationShortcutItems</div><div class="line">--Item 0</div><div class="line">---UIApplicationShortcutItemType      String    com.company.app.XXX</div><div class="line">---UIApplicationShortcutItemTitle    String    New Chat</div><div class="line">---UIApplicationShortcutItemIconType  String    UIApplicationShortcutIconTypeMessage(system type)</div></pre></td></tr></table></div></figure>
 <p>最后的 ShortcutIconType 可以使用系统提供的一些类型。而关于 Item 总数的问题，除去 iOS 10 开始系统增加的 “分享” 项外，最多只能设置 4 个（包括动静态项全部）。顺带一提，貌似大多数 app 的做法都是一个静态项外加三个动态生成项。</p>
-<h2 id="Dynamic"><a href="#Dynamic" class="headerlink" title="Dynamic"></a>Dynamic</h2><p>与上面静态项所对应的就是 dynamic item，动态项是你的 App 在运行时创建的，所以只有在你的 app 第一次启动后才可以生成并可用。并且顺序上 dynamic item 是展示在 static item（看 action 列表展开的方向嘛，动态项会比静态项离手指更远）。但是动态项除了可以使用上面提到的系统提供的 icon 外，还可以使用自定义的 icon，以及通讯录中联系人的头像👦。举个例子：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div><div class="line">9</div><div class="line">10</div><div class="line">11</div><div class="line">12</div><div class="line">13</div><div class="line">14</div><div class="line">15</div><div class="line">16</div><div class="line">17</div><div class="line">18</div><div class="line">19</div><div class="line">20</div><div class="line">21</div><div class="line">22</div><div class="line">23</div><div class="line">24</div><div class="line">25</div><div class="line">26</div><div class="line">27</div></pre></td><td class="code"><pre><div class="line">let contactName = &quot;RocZhang&quot;</div><div class="line">var contactIcon: UIApplicationShortcutIcon? = nil</div><div class="line"></div><div class="line">// Make sure to request access to the user&apos;s contacts first</div><div class="line">if CNContactStore.authorizationStatue(for: .contacts) == .authorized &#123;</div><div class="line">    let predicate = CNContact.predicateForContacts(matchingName: contactName)</div><div class="line">    let contacts = try? CNContactStore().unifiedContacts(matching: predicate, keysToFecth: [])</div><div class="line"></div><div class="line">    if let contact = contacts?.first &#123;</div><div class="line">        contactIcon = UIApplicationShortcutIcon(contact: contact)</div><div class="line">    &#125;</div><div class="line">&#125;</div><div class="line"></div><div class="line">// Fallback</div><div class="line">let icon = contactIcon ??  UIApplicationShortcutIcon(type: .message)</div><div class="line"></div><div class="line">// Create a Dynamic quick action using the icon</div><div class="line">let type = &quot;com.company.app.sendMessageTo&quot;</div><div class="line">let subtitle = &quot;Send a message&quot;</div><div class="line">let shortcutItem1 = UIApplicationShortcutItem(type: type, localizedTitle: contactName, localizedSubTitle: subtitle, icon: icon)</div><div class="line"></div><div class="line">// Repeat ...</div><div class="line"></div><div class="line">let shortcutItems = [shortcutItem1, shortcutItem2, shortcutItem3]</div><div class="line"></div><div class="line">// Register the Dynamic quick actions to display on the home Screen</div><div class="line">UIApplication.shared.shortcutItems = shortcutItems</div></pre></td></tr></table></figure>
-<h2 id="Handing"><a href="#Handing" class="headerlink" title="Handing"></a>Handing</h2><p>设置好这些快捷操作项后我们当然要处理相应点击后的操作。没啥特别好说的，两种情况：</p>
-<h3 id="On-app-activation"><a href="#On-app-activation" class="headerlink" title="On app activation"></a>On app activation</h3><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div></pre></td><td class="code"><pre><div class="line">func application(application: UIApplication, performActionForShortcutItem shortcutItem: UIApplicationShortcutItem, completionHandler: Bool -&gt; Void) &#123;</div><div class="line">    let didHandle: Bool =  handle the quick action using shortcutItem</div><div class="line">    completionHandler(didHandle)</div><div class="line">&#125;</div></pre></td></tr></table></figure>
-<h3 id="On-app-launch"><a href="#On-app-launch" class="headerlink" title="On app launch"></a>On app launch</h3><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div></pre></td><td class="code"><pre><div class="line">func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -&gt; Bool &#123;</div><div class="line">    var performAdditionalHandling = true</div><div class="line">    if let shortcutItem = launchOptions?[UIApplicationLaunchOptionsShortcutItemKey] as? UIApplicationShortcutItem &#123;</div><div class="line">        handle the quick action using shortcutItem</div><div class="line">        performAdditionalHandling = false</div><div class="line">    &#125;</div><div class="line">    return performAdditionalHandling</div><div class="line">&#125;</div></pre></td></tr></table></figure>
-<h2 id="Best-Practices"><a href="#Best-Practices" class="headerlink" title="Best Practices"></a>Best Practices</h2><p>关于上述的 Quick Actions，Apple 提供了一些建议：</p>
+<h3 id="Dynamic"><a href="#Dynamic" class="headerlink" title="Dynamic"></a>Dynamic</h3><p>与上面静态项所对应的就是 dynamic item，动态项是你的 App 在运行时创建的，所以只有在你的 app 第一次启动后才可以生成并可用。并且顺序上 dynamic item 是展示在 static item（看 action 列表展开的方向嘛，动态项会比静态项离手指更远）。但是动态项除了可以使用上面提到的系统提供的 icon 外，还可以使用自定义的 icon，以及通讯录中联系人的头像👦。举个例子：</p>
+<figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div><div class="line">9</div><div class="line">10</div><div class="line">11</div><div class="line">12</div><div class="line">13</div><div class="line">14</div><div class="line">15</div><div class="line">16</div><div class="line">17</div><div class="line">18</div><div class="line">19</div><div class="line">20</div><div class="line">21</div><div class="line">22</div><div class="line">23</div><div class="line">24</div><div class="line">25</div><div class="line">26</div><div class="line">27</div></pre></td><td class="code"><pre><div class="line">let contactName = &quot;RocZhang&quot;</div><div class="line">var contactIcon: UIApplicationShortcutIcon? = nil</div><div class="line"></div><div class="line">// Make sure to request access to the user&apos;s contacts first</div><div class="line">if CNContactStore.authorizationStatue(for: .contacts) == .authorized &#123;</div><div class="line">    let predicate = CNContact.predicateForContacts(matchingName: contactName)</div><div class="line">    let contacts = try? CNContactStore().unifiedContacts(matching: predicate, keysToFecth: [])</div><div class="line"></div><div class="line">    if let contact = contacts?.first &#123;</div><div class="line">        contactIcon = UIApplicationShortcutIcon(contact: contact)</div><div class="line">    &#125;</div><div class="line">&#125;</div><div class="line"></div><div class="line">// Fallback</div><div class="line">let icon = contactIcon ??  UIApplicationShortcutIcon(type: .message)</div><div class="line"></div><div class="line">// Create a Dynamic quick action using the icon</div><div class="line">let type = &quot;com.company.app.sendMessageTo&quot;</div><div class="line">let subtitle = &quot;Send a message&quot;</div><div class="line">let shortcutItem1 = UIApplicationShortcutItem(type: type, localizedTitle: contactName, localizedSubTitle: subtitle, icon: icon)</div><div class="line"></div><div class="line">// Repeat ...</div><div class="line"></div><div class="line">let shortcutItems = [shortcutItem1, shortcutItem2, shortcutItem3]</div><div class="line"></div><div class="line">// Register the Dynamic quick actions to display on the home Screen</div><div class="line">UIApplication.shared.shortcutItems = shortcutItems</div></pre></td></tr></table></div></figure>
+<h3 id="Handing"><a href="#Handing" class="headerlink" title="Handing"></a>Handing</h3><p>设置好这些快捷操作项后我们当然要处理相应点击后的操作。没啥特别好说的，两种情况：</p>
+<h4 id="On-app-activation"><a href="#On-app-activation" class="headerlink" title="On app activation"></a>On app activation</h4><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div></pre></td><td class="code"><pre><div class="line">func application(application: UIApplication, performActionForShortcutItem shortcutItem: UIApplicationShortcutItem, completionHandler: Bool -&gt; Void) &#123;</div><div class="line">    let didHandle: Bool =  handle the quick action using shortcutItem</div><div class="line">    completionHandler(didHandle)</div><div class="line">&#125;</div></pre></td></tr></table></div></figure>
+<h4 id="On-app-launch"><a href="#On-app-launch" class="headerlink" title="On app launch"></a>On app launch</h4><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div></pre></td><td class="code"><pre><div class="line">func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -&gt; Bool &#123;</div><div class="line">    var performAdditionalHandling = true</div><div class="line">    if let shortcutItem = launchOptions?[UIApplicationLaunchOptionsShortcutItemKey] as? UIApplicationShortcutItem &#123;</div><div class="line">        handle the quick action using shortcutItem</div><div class="line">        performAdditionalHandling = false</div><div class="line">    &#125;</div><div class="line">    return performAdditionalHandling</div><div class="line">&#125;</div></pre></td></tr></table></div></figure>
+<h3 id="Best-Practices"><a href="#Best-Practices" class="headerlink" title="Best Practices"></a>Best Practices</h3><p>关于上述的 Quick Actions，Apple 提供了一些建议：</p>
 <ul>
 <li>每个 app 都应该提供 quick actions(我想这可能就是 iOS 10 系统全部加上 “分享” 的原因之一🤗)</li>
 <li>好钢用在刀刃上（因为总数只有 4 个，所以 Apple 建议应该给具有高价值的任务创建快捷进入项）</li>
 <li>确保你设置的项目是可被用户预知的（嗯我感觉我用力按了这个图标应该会出现…诶诶诶你怎么不按套路出牌！）</li>
 <li>做好版本升级后依然能处理前一个版本生成的动态快捷项的准备</li>
 </ul>
-<h1 id="Peek-amp-Pop"><a href="#Peek-amp-Pop" class="headerlink" title="Peek &amp; Pop"></a>Peek &amp; Pop</h1><p>如果你还不太了解 peek pop 是什么，建议去看一下超炫酷的 iPhone 6s 发布时介绍 3D Touch 的视频。<br><a href="https://www.youtube.com/watch?v=IfXB7SPbg9A" target="_blank" rel="external">iPhone 6s 3D touch feature video</a><br>简单说来，Peek &amp; Pop 提供了一种可供用户快速预览和在内容之间导航的方式。</p>
-<h2 id="Adding-Peek-amp-Pop-to-your-app"><a href="#Adding-Peek-amp-Pop-to-your-app" class="headerlink" title="Adding Peek &amp; Pop to your app"></a>Adding Peek &amp; Pop to your app</h2><p>适配 Peek &amp; Pop 非常简单，但首先需要了解一下，CocoaTouch 中把这两个动作先后称之为 Preview 和 Commit。</p>
-<p>适配的过程可分为以下几步：<br>一，让 ViewController 遵循 UIViewControllerPreviewingDelegate:<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div></pre></td><td class="code"><pre><div class="line">// MARK: - UIViewControllerPreviewingDelegate Methods</div><div class="line"></div><div class="line">extension ViewController: UIViewControllerPreviewingDelegate &#123;</div><div class="line"></div><div class="line">&#125;</div></pre></td></tr></table></figure></p>
-<p>二，是把 ViewController 注册 Previewing:<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div></pre></td><td class="code"><pre><div class="line">override func viewDidLoad() &#123;</div><div class="line">    super.viewDidLoad()</div><div class="line"></div><div class="line">    registerForPreviewing(with: self, sourceView: tableView)</div><div class="line">&#125;</div></pre></td></tr></table></figure></p>
-<p>三，实现 UIViewControllerPreviewingDelegate 中的 preview 和 commit 方法:<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div><div class="line">9</div><div class="line">10</div><div class="line">11</div><div class="line">12</div><div class="line">13</div><div class="line">14</div><div class="line">15</div><div class="line">16</div><div class="line">17</div><div class="line">18</div><div class="line">19</div></pre></td><td class="code"><pre><div class="line">// MARK: - UIViewControllerPreviewingDelegate Methods</div><div class="line"></div><div class="line">extension ViewController: UIViewControllerPreviewingDelegate &#123;</div><div class="line">  func previewingContext(_ previewingContext: UIViewControllerPreviewing, viewControllerForLocation locatin: CGPoint) -&gt; UIViewContrller? &#123;</div><div class="line">    guard let indexPath = tableView.indexPathForRow(at: location) else &#123; return nil &#125;</div><div class="line"></div><div class="line">    let chatDetailViewController = ...</div><div class="line">    chatDetailViewController.chatItem = chatItem(at: indexPath)</div><div class="line">    let cellRect = tableView.rectForRow(at: indexPath)</div><div class="line">    let sourceRect = previewingContext.sourceView.convert(cellRect, from: tableView)</div><div class="line">    previewingContext.sourceRect = sourceRect</div><div class="line"></div><div class="line">    return chatDetailViewController</div><div class="line">  &#125;</div><div class="line"></div><div class="line">  func previewingContext(_ previewingContext: UIViewControllerPreviewing, commit viewControllerToCommit: UIViewContrller) &#123;</div><div class="line">    show(viewControllerToCommit, sender: self)</div><div class="line">  &#125;</div><div class="line">&#125;</div></pre></td></tr></table></figure></p>
-<h2 id="Preview-quick-actions"><a href="#Preview-quick-actions" class="headerlink" title="Preview quick actions"></a>Preview quick actions</h2><p>这里你可以自己决定是否要提供一些预览时的快捷操作。并不是最开始说的主屏幕上的快捷操作，而是这里的：</p>
-<p><img src="http://i4.buimg.com/577817/330ac8dc3e144f43.png" alt="Markdown preferences pane"></p>
-<p>这里需要 override 一个 previewActionItems 的函数：<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div></pre></td><td class="code"><pre><div class="line">override func previewActionItems() -&gt; [UIPreviewActionItem] &#123;</div><div class="line">    let heart = UIPreviewAction(title: &quot;&quot;, style: .default) &#123; (action, viewController) in</div><div class="line"></div><div class="line">    &#125;</div><div class="line"></div><div class="line">    return [heart]</div><div class="line">&#125;</div></pre></td></tr></table></figure></p>
+<h2 id="Peek-amp-Pop"><a href="#Peek-amp-Pop" class="headerlink" title="Peek &amp; Pop"></a>Peek &amp; Pop</h2><p>如果你还不太了解 peek pop 是什么，建议去看一下超炫酷的 iPhone 6s 发布时介绍 3D Touch 的视频。<br><a href="https://www.youtube.com/watch?v=IfXB7SPbg9A" target="_blank" rel="external">iPhone 6s 3D touch feature video</a><br>简单说来，Peek &amp; Pop 提供了一种可供用户快速预览和在内容之间导航的方式。</p>
+<h3 id="Adding-Peek-amp-Pop-to-your-app"><a href="#Adding-Peek-amp-Pop-to-your-app" class="headerlink" title="Adding Peek &amp; Pop to your app"></a>Adding Peek &amp; Pop to your app</h3><p>适配 Peek &amp; Pop 非常简单，但首先需要了解一下，CocoaTouch 中把这两个动作先后称之为 Preview 和 Commit。</p>
+<p>适配的过程可分为以下几步：<br>一，让 ViewController 遵循 UIViewControllerPreviewingDelegate:<br><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div></pre></td><td class="code"><pre><div class="line">// MARK: - UIViewControllerPreviewingDelegate Methods</div><div class="line"></div><div class="line">extension ViewController: UIViewControllerPreviewingDelegate &#123;</div><div class="line"></div><div class="line">&#125;</div></pre></td></tr></table></div></figure></p>
+<p>二，是把 ViewController 注册 Previewing:<br><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div></pre></td><td class="code"><pre><div class="line">override func viewDidLoad() &#123;</div><div class="line">    super.viewDidLoad()</div><div class="line"></div><div class="line">    registerForPreviewing(with: self, sourceView: tableView)</div><div class="line">&#125;</div></pre></td></tr></table></div></figure></p>
+<p>三，实现 UIViewControllerPreviewingDelegate 中的 preview 和 commit 方法:<br><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div><div class="line">9</div><div class="line">10</div><div class="line">11</div><div class="line">12</div><div class="line">13</div><div class="line">14</div><div class="line">15</div><div class="line">16</div><div class="line">17</div><div class="line">18</div><div class="line">19</div></pre></td><td class="code"><pre><div class="line">// MARK: - UIViewControllerPreviewingDelegate Methods</div><div class="line"></div><div class="line">extension ViewController: UIViewControllerPreviewingDelegate &#123;</div><div class="line">  func previewingContext(_ previewingContext: UIViewControllerPreviewing, viewControllerForLocation locatin: CGPoint) -&gt; UIViewContrller? &#123;</div><div class="line">    guard let indexPath = tableView.indexPathForRow(at: location) else &#123; return nil &#125;</div><div class="line"></div><div class="line">    let chatDetailViewController = ...</div><div class="line">    chatDetailViewController.chatItem = chatItem(at: indexPath)</div><div class="line">    let cellRect = tableView.rectForRow(at: indexPath)</div><div class="line">    let sourceRect = previewingContext.sourceView.convert(cellRect, from: tableView)</div><div class="line">    previewingContext.sourceRect = sourceRect</div><div class="line"></div><div class="line">    return chatDetailViewController</div><div class="line">  &#125;</div><div class="line"></div><div class="line">  func previewingContext(_ previewingContext: UIViewControllerPreviewing, commit viewControllerToCommit: UIViewContrller) &#123;</div><div class="line">    show(viewControllerToCommit, sender: self)</div><div class="line">  &#125;</div><div class="line">&#125;</div></pre></td></tr></table></div></figure></p>
+<h3 id="Preview-quick-actions"><a href="#Preview-quick-actions" class="headerlink" title="Preview quick actions"></a>Preview quick actions</h3><p>这里你可以自己决定是否要提供一些预览时的快捷操作。并不是最开始说的主屏幕上的快捷操作，而是这里的：</p>
+<p><img loading="lazy" src="http://i4.buimg.com/577817/330ac8dc3e144f43.png" alt="Preview quick actions"></p>
+<p>这里需要 override 一个 previewActionItems 的函数：<br><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div></pre></td><td class="code"><pre><div class="line">override func previewActionItems() -&gt; [UIPreviewActionItem] &#123;</div><div class="line">    let heart = UIPreviewAction(title: &quot;&quot;, style: .default) &#123; (action, viewController) in</div><div class="line"></div><div class="line">    &#125;</div><div class="line"></div><div class="line">    return [heart]</div><div class="line">&#125;</div></pre></td></tr></table></div></figure></p>
 <p>其中的 style 除了 .default 还有 .selected 代表被选中，以及 .destructive 代表具有破坏性的操作。</p>
-<h2 id="Best-Practices-1"><a href="#Best-Practices-1" class="headerlink" title="Best Practices"></a>Best Practices</h2><p>同样，关于 Peek &amp; Pop ，Apple 提供了一些建议：</p>
+<h3 id="Best-Practices-1"><a href="#Best-Practices-1" class="headerlink" title="Best Practices"></a>Best Practices</h3><p>同样，关于 Peek &amp; Pop ，Apple 提供了一些建议：</p>
 <ul>
 <li>可以被点击的内容应该要考虑支持 Peek &amp; Pop （和上面那条 每个 app 都应该提供 quick actions 差不多，毕竟 3D Touch 用力点按之前用户并不知道会发生什么，有些可以响应 3D Touch 有些又不能就可能会让用户很不爽，久而久之就不愿意去使用 3D Touch 了）</li>
 <li>不要在 previewing delegate 中花费太长的时间，因为是需要 peek 一下就显示出来，不能做太过费时的操作。</li>
 </ul>
-<h1 id="UIPreviewInteraction"><a href="#UIPreviewInteraction" class="headerlink" title="UIPreviewInteraction"></a>UIPreviewInteraction</h1><p>UIPreviewInteraction 似乎是用的比较少的，这是一个可以让我们的视图提供响应 3D Touch 交互动作的类。刚才提到 preview 和 commit，实际上这是使用 3D Touch preview 中包括的两个过程。由于从开始点按屏幕到响应 peek（preview 阶段结束） 再到响应 pop (commit 阶段结束)，力度是有变化的。通过 UIPreviewInteraction 我们就可以获取当前用户点按力度分别在这两个阶段中的进度（0-1），这两个阶段的关系使用 API 官网中的一张图就可以表示清楚：</p>
-<p><img src="http://i2.buimg.com/577817/ee50a5a22bc56521.png" alt="Markdown preferences pane"></p>
-<p>适配过程同样很简单，大致如下：<br>一，遵循 UIPreviewInteractionDelegate<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div></pre></td><td class="code"><pre><div class="line">extension xxViewController: UIPreviewInteractionDelegate</div></pre></td></tr></table></figure></p>
-<p>二，创建 UIPreviewInteraction 并设置 delegate<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div></pre></td><td class="code"><pre><div class="line">private var previewInteraction: UIPreviewInteraction?</div><div class="line"></div><div class="line">override func viewDidLoad &#123;</div><div class="line">    super.viewDidLoad()</div><div class="line"></div><div class="line">    previewInteraction = UIPreviewInteraction(view: view)</div><div class="line">    previewInteraction?.delegate = self</div><div class="line">&#125;</div></pre></td></tr></table></figure></p>
-<p>三，就可以通过代理方法获取到当前的进度，然后做你需要的事情了。比如：<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div></pre></td><td class="code"><pre><div class="line">func previewInteraction(_ previewInteraction: UIPreviewInteraction, didUpdatePreviewTransition  transitionProgress: CGFloat, ended: Bool) &#123;</div><div class="line">    // Do something</div><div class="line">&#125;</div></pre></td></tr></table></figure></p>
+<h2 id="UIPreviewInteraction"><a href="#UIPreviewInteraction" class="headerlink" title="UIPreviewInteraction"></a>UIPreviewInteraction</h2><p>UIPreviewInteraction 似乎是用的比较少的，这是一个可以让我们的视图提供响应 3D Touch 交互动作的类。刚才提到 preview 和 commit，实际上这是使用 3D Touch preview 中包括的两个过程。由于从开始点按屏幕到响应 peek（preview 阶段结束） 再到响应 pop (commit 阶段结束)，力度是有变化的。通过 UIPreviewInteraction 我们就可以获取当前用户点按力度分别在这两个阶段中的进度（0-1），这两个阶段的关系使用 API 官网中的一张图就可以表示清楚：</p>
+<p><img loading="lazy" src="http://i2.buimg.com/577817/ee50a5a22bc56521.png" alt="UIPreviewInteraction"></p>
+<p>适配过程同样很简单，大致如下：<br>一，遵循 UIPreviewInteractionDelegate<br><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div></pre></td><td class="code"><pre><div class="line">extension xxViewController: UIPreviewInteractionDelegate</div></pre></td></tr></table></div></figure></p>
+<p>二，创建 UIPreviewInteraction 并设置 delegate<br><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div></pre></td><td class="code"><pre><div class="line">private var previewInteraction: UIPreviewInteraction?</div><div class="line"></div><div class="line">override func viewDidLoad &#123;</div><div class="line">    super.viewDidLoad()</div><div class="line"></div><div class="line">    previewInteraction = UIPreviewInteraction(view: view)</div><div class="line">    previewInteraction?.delegate = self</div><div class="line">&#125;</div></pre></td></tr></table></div></figure></p>
+<p>三，就可以通过代理方法获取到当前的进度，然后做你需要的事情了。比如：<br><figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div></pre></td><td class="code"><pre><div class="line">func previewInteraction(_ previewInteraction: UIPreviewInteraction, didUpdatePreviewTransition  transitionProgress: CGFloat, ended: Bool) &#123;</div><div class="line">    // Do something</div><div class="line">&#125;</div></pre></td></tr></table></div></figure></p>
 <p>因为通过 progress 获取到进度，所以我们可以通过这个值来驱动一些动画之类的，仔细想想这个应该会是蛮好玩的。</p>
-<h1 id="Low-Level-Force-API"><a href="#Low-Level-Force-API" class="headerlink" title="Low-Level Force API"></a>Low-Level Force API</h1><p>此外，session 228 的最后也提及了一下低层级力度 API ，在支持 3D Touch 或 Apple Pencil 的设备上，你可以获取到规范化的力度数据。关于这方面的内容，可以参见另一个 session: Leveraging Touch input on iOS.</p>
-<h1 id="Others"><a href="#Others" class="headerlink" title="Others"></a>Others</h1><p>下面是一些 session 中并没有提及的内容。<br>除去上面通过 UIViewControllerPreviewingDelegate 适配常见的 UITableView, UICollectionView 等的 peek 与 pop 操作，还有一种比较常见的场景是，我们希望在 3D Touch 发生在 cell 的每个部分上时，作出不同的响应（比如，3D Touch 了某个 feed 我们希望预览这个 feed 的详情，而点的时 feed 里的头像时，我们希望弹出的预览是 profile）。我们可以在上面的基础上进一步，比如：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div><div class="line">9</div><div class="line">10</div><div class="line">11</div><div class="line">12</div><div class="line">13</div><div class="line">14</div><div class="line">15</div><div class="line">16</div><div class="line">17</div><div class="line">18</div><div class="line">19</div><div class="line">20</div></pre></td><td class="code"><pre><div class="line">public func viewContainsFormSuperview(with view: UIView, location: CGPoint) -&gt; Bool &#123;</div><div class="line">        let location = view.convert(location, from: self)</div><div class="line">        return view.bounds.contains(location)</div><div class="line">&#125;</div><div class="line"></div><div class="line">public func previewingContext(_ previewingContext: UIViewControllerPreviewing, viewControllerForLocation location: CGPoint) -&gt; UIViewController? &#123;</div><div class="line">        guard let indexPath = tableView.indexPathForRow(at: location) else &#123; return nil &#125;</div><div class="line">        guard let cell = tableView.cellForRow(at: indexPath) as? xxCell else &#123; return nil &#125;</div><div class="line"></div><div class="line">        let avatarView = cell.avatarView</div><div class="line">        let location = avatarView.convert(location, from: tableView)</div><div class="line">        if avatarView.bounds.contains(location) &#123;</div><div class="line">            let viewRect = tableView.convert(avatarView.frame, from: avatarView.superview)</div><div class="line">            previewingContext.sourceRect = viewRect</div><div class="line"></div><div class="line">            return ProfileViewController()</div><div class="line">        &#125; else &#123;</div><div class="line">            return nil</div><div class="line">        &#125;</div><div class="line">&#125;</div></pre></td></tr></table></figure>
+<h2 id="Low-Level-Force-API"><a href="#Low-Level-Force-API" class="headerlink" title="Low-Level Force API"></a>Low-Level Force API</h2><p>此外，session 228 的最后也提及了一下低层级力度 API ，在支持 3D Touch 或 Apple Pencil 的设备上，你可以获取到规范化的力度数据。关于这方面的内容，可以参见另一个 session: Leveraging Touch input on iOS.</p>
+<h2 id="Others"><a href="#Others" class="headerlink" title="Others"></a>Others</h2><p>下面是一些 session 中并没有提及的内容。<br>除去上面通过 UIViewControllerPreviewingDelegate 适配常见的 UITableView, UICollectionView 等的 peek 与 pop 操作，还有一种比较常见的场景是，我们希望在 3D Touch 发生在 cell 的每个部分上时，作出不同的响应（比如，3D Touch 了某个 feed 我们希望预览这个 feed 的详情，而点的时 feed 里的头像时，我们希望弹出的预览是 profile）。我们可以在上面的基础上进一步，比如：</p>
+<figure class="highlight plain"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div><div class="line">6</div><div class="line">7</div><div class="line">8</div><div class="line">9</div><div class="line">10</div><div class="line">11</div><div class="line">12</div><div class="line">13</div><div class="line">14</div><div class="line">15</div><div class="line">16</div><div class="line">17</div><div class="line">18</div><div class="line">19</div><div class="line">20</div></pre></td><td class="code"><pre><div class="line">public func viewContainsFormSuperview(with view: UIView, location: CGPoint) -&gt; Bool &#123;</div><div class="line">        let location = view.convert(location, from: self)</div><div class="line">        return view.bounds.contains(location)</div><div class="line">&#125;</div><div class="line"></div><div class="line">public func previewingContext(_ previewingContext: UIViewControllerPreviewing, viewControllerForLocation location: CGPoint) -&gt; UIViewController? &#123;</div><div class="line">        guard let indexPath = tableView.indexPathForRow(at: location) else &#123; return nil &#125;</div><div class="line">        guard let cell = tableView.cellForRow(at: indexPath) as? xxCell else &#123; return nil &#125;</div><div class="line"></div><div class="line">        let avatarView = cell.avatarView</div><div class="line">        let location = avatarView.convert(location, from: tableView)</div><div class="line">        if avatarView.bounds.contains(location) &#123;</div><div class="line">            let viewRect = tableView.convert(avatarView.frame, from: avatarView.superview)</div><div class="line">            previewingContext.sourceRect = viewRect</div><div class="line"></div><div class="line">            return ProfileViewController()</div><div class="line">        &#125; else &#123;</div><div class="line">            return nil</div><div class="line">        &#125;</div><div class="line">&#125;</div></pre></td></tr></table></div></figure>
 <p>总结，session 中方提到的适配 3D Touch 主要三个方面 – 主屏幕快捷操作可以使用户直接跳转进对应的动作，Peek &amp; Pop 允许用户快速预览并导航到内容，最后的 UIPreviewInteraction 也为 app 的交互提供了新的可能。这篇文章也就到这里啦，如有问题和疏漏，还请指出。</p>
 <p>最后准备提交的时候发现 多说即将关闭 的消息，啊，有点可惜。</p>
-<h2 id="See-you"><a href="#See-you" class="headerlink" title="See you"></a>See you</h2><p>Created by ROC Zhang on 2017-03-26.<br>Copyright © 2016-2017 ROC Zhang. All rights reserved.</p>
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-        
-      
-
-      
-        <div class="post-nav">
-          <div class="post-nav-next post-nav-item">
-            
-              <a href="/%E6%88%91%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%AD%A6%E4%B9%A0%E4%B9%8B%E6%97%85.html" rel="next" title="我的设计学习之旅">
-                <i class="fa fa-chevron-left"></i> 我的设计学习之旅
-              </a>
-            
-          </div>
-
-          <span class="post-nav-divider"></span>
-
-          <div class="post-nav-prev post-nav-item">
-            
-              <a href="/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html" rel="prev" title="Mr.Weather 的故事">
-                Mr.Weather 的故事 <i class="fa fa-chevron-right"></i>
-              </a>
-            
-          </div>
-        </div>
-      
-
-      
-      
-    </footer>
-  </article>
-
-
-
-    <div class="post-spread">
-      
-    </div>
-  </div>
-
-
-          </div>
-          
-
-
-          
-  <div class="comments" id="comments">
-    
-      <div id="disqus_thread">
-        <noscript>
-          Please enable JavaScript to view the
-          <a href="https://disqus.com/?ref_noscript" target="_blank" rel="noopener">comments powered by Disqus.</a>
-        </noscript>
-      </div>
-    
-  </div>
-
-
-        </div>
-        
-          
-  
-  <div class="sidebar-toggle">
-    <div class="sidebar-toggle-line-wrap">
-      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
-    </div>
-  </div>
-
-  <aside id="sidebar" class="sidebar">
-    <div class="sidebar-inner">
-
-      
-
-      
-        <ul class="sidebar-nav motion-element">
-          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
-            文章目录
-          </li>
-          <li class="sidebar-nav-overview" data-target="site-overview">
-            站点概览
-          </li>
-        </ul>
-      
-
-      <section class="site-overview sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-          <img class="site-author-image" itemprop="image"
-               src="/images/avatar.png"
-               alt="Roc Zhang" />
-          <p class="site-author-name" itemprop="name">Roc Zhang</p>
-           
-              <p class="site-description motion-element" itemprop="description"></p>
-           
-        </div>
-        <nav class="site-state motion-element">
-
-          
-            <div class="site-state-item site-state-posts">
-              <a href="/archives">
-                <span class="site-state-item-count">24</span>
-                <span class="site-state-item-name">日志</span>
-              </a>
-            </div>
-          
-
-          
-            
-            
-            <div class="site-state-item site-state-categories">
-              <a href="/categories/index.html">
-                <span class="site-state-item-count">4</span>
-                <span class="site-state-item-name">分类</span>
-              </a>
-            </div>
-          
-
-          
-            
-            
-            <div class="site-state-item site-state-tags">
-              
-                <span class="site-state-item-count">2</span>
-                <span class="site-state-item-name">标签</span>
-              
-            </div>
-          
-
-        </nav>
-
-        
-          <div class="feed-link motion-element">
-            <a href="/atom.xml" rel="alternate">
-              <i class="fa fa-rss"></i>
-              RSS
-            </a>
-          </div>
-        
-
-        <div class="links-of-author motion-element">
-          
-            
-              <span class="links-of-author-item">
-                <a href="https://github.com/RocZhang9673" target="_blank" title="GitHub">
-                  
-                    <i class="fa fa-fw fa-github"></i>
-                  
-                  GitHub
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="https://twitter.com/roczhang9673" target="_blank" title="Twitter">
-                  
-                    <i class="fa fa-fw fa-twitter"></i>
-                  
-                  Twitter
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="http://weibo.com/u/3210801545" target="_blank" title="Weibo">
-                  
-                    <i class="fa fa-fw fa-weibo"></i>
-                  
-                  Weibo
-                </a>
-              </span>
-            
-          
-        </div>
-
-        
-        
-
-        
-        
-
-        
-
-
-      </section>
-
-      
-      <!--noindex-->
-        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
-          <div class="post-toc">
-
-            
-              
-            
-
-            
-              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Home-Screen-Quick-Actions"><span class="nav-number">1.</span> <span class="nav-text">Home Screen Quick Actions</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Static"><span class="nav-number">1.1.</span> <span class="nav-text">Static</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Dynamic"><span class="nav-number">1.2.</span> <span class="nav-text">Dynamic</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Handing"><span class="nav-number">1.3.</span> <span class="nav-text">Handing</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#On-app-activation"><span class="nav-number">1.3.1.</span> <span class="nav-text">On app activation</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#On-app-launch"><span class="nav-number">1.3.2.</span> <span class="nav-text">On app launch</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Best-Practices"><span class="nav-number">1.4.</span> <span class="nav-text">Best Practices</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Peek-amp-Pop"><span class="nav-number">2.</span> <span class="nav-text">Peek &amp; Pop</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Adding-Peek-amp-Pop-to-your-app"><span class="nav-number">2.1.</span> <span class="nav-text">Adding Peek &amp; Pop to your app</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Preview-quick-actions"><span class="nav-number">2.2.</span> <span class="nav-text">Preview quick actions</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Best-Practices-1"><span class="nav-number">2.3.</span> <span class="nav-text">Best Practices</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#UIPreviewInteraction"><span class="nav-number">3.</span> <span class="nav-text">UIPreviewInteraction</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Low-Level-Force-API"><span class="nav-number">4.</span> <span class="nav-text">Low-Level Force API</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Others"><span class="nav-number">5.</span> <span class="nav-text">Others</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#See-you"><span class="nav-number">5.1.</span> <span class="nav-text">See you</span></a></li></ol></li></ol></div>
-            
-
-          </div>
-        </section>
-      <!--/noindex-->
-      
-
-      
-
-    </div>
-  </aside>
-
-
-        
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="footer-inner">
-        <div class="copyright" >
-  
-  &copy;  2016 - 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">Roc Zhang</span>
+<h3 id="See-you"><a href="#See-you" class="headerlink" title="See you"></a>See you</h3><p>Created by ROC Zhang on 2017-03-26.<br>Copyright © 2016-2017 ROC Zhang. All rights reserved.</p>
 </div>
-
-
-<div class="powered-by">
-  由 <a class="theme-link" href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 强力驱动
-</div>
-
-<div class="theme-info">
-  主题 -
-  <a class="theme-link" href="https://github.com/iissnan/hexo-theme-next" target="_blank" rel="noopener">
-    NexT.Mist
-  </a>
-</div>
-
-
-        
-
-        
-      </div>
-    </footer>
-
-    
-      <div class="back-to-top">
-        <i class="fa fa-arrow-up"></i>
-        
-      </div>
-    
-
+    </div>
   </div>
-
-  
-
-<script type="text/javascript">
-  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
-    window.Promise = null;
-  }
-</script>
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-  
-  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
-
-  
-  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
-
-  
-  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
-
-  
-  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/utils.js?v=5.1.0"></script>
-
-  <script type="text/javascript" src="/js/src/motion.js?v=5.1.0"></script>
-
-
-
-  
-  
-
-  
-  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.0"></script>
-<script type="text/javascript" src="/js/src/post-details.js?v=5.1.0"></script>
-
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.0"></script>
-
-
-
-  
-
-
-  
-
-    
-      <script id="dsq-count-scr" src="https://roczhang.disqus.com/count.js" async></script>
-    
-
-    
-      <script type="text/javascript">
-        var disqus_config = function () {
-          this.page.url = 'http://www.roczhang.com/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html';
-          this.page.identifier = '3D-Touch-for-iOS-10-适配指南.html';
-          this.page.title = '3D Touch for iOS 10 适配指南';
-        };
-        var d = document, s = d.createElement('script');
-        s.src = 'https://roczhang.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', '' + +new Date());
-        (d.head || d.body).appendChild(s);
-      </script>
-    
-
-  
-
-
-
-
-	
-
-
-
-
-
-  
-    
-    <script>
-      var cloudTieConfig = {
-        url: document.location.href, 
-        sourceId: "",
-        productKey: "a79c1aa145ae437d8c58e9e10aa1c84a",
-        target: "cloud-tie-wrapper"
-      };
-    </script>
-    <script src="https://img1.ws.126.net/f2e/tie/yun/sdk/loader.js"></script>
-  
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-  
-
-  
-
-  
-
+</article>
+<nav class="ends" aria-label="More posts"><a class="near old" href="/%E6%88%91%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%AD%A6%E4%B9%A0%E4%B9%8B%E6%97%85.html"><span class="stamp" aria-hidden="true"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#d9587a" d="M22 4h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM20 6h1v1h-1zM24 6h1v1h-1zM25 7h1v1h-1zM26 8h1v1h-1zM25 9h3v1h-3zM24 10h5v1h-5zM23 11h5v1h-5zM24 12h3v1h-3zM25 13h1v1h-1z"/><path fill="#ff9eb0" d="M22 5h1v1h-1zM21 6h3v1h-3zM20 7h5v1h-5zM20 8h6v1h-6zM21 9h4v1h-4zM22 10h2v1h-2z"/><path fill="#55595c" d="M19 7h1v1h-1zM18 8h1v1h-1zM17 9h1v1h-1zM21 13h2v1h-2zM22 14h3v1h-3zM23 15h1v1h-1zM22 16h1v1h-1z"/><path fill="#ffffff" d="M19 8h1v1h-1zM19 9h2v1h-2zM17 10h1v1h-1zM17 11h2v1h-2z"/><path fill="#979fa5" d="M18 9h1v1h-1zM18 10h2v1h-2zM19 11h2v1h-2zM20 12h4v1h-4zM23 13h2v1h-2zM20 14h2v1h-2zM21 15h2v1h-2z"/><path fill="#5a2e1a" d="M16 10h1v1h-1zM15 11h1v1h-1zM14 12h1v1h-1zM13 13h1v1h-1zM12 14h1v1h-1zM11 15h1v1h-1zM10 16h1v1h-1zM9 17h1v1h-1zM21 17h1v1h-1zM9 18h1v1h-1zM20 18h1v1h-1zM8 19h1v1h-1zM19 19h1v1h-1zM8 20h1v1h-1zM18 20h1v1h-1zM7 21h1v1h-1zM17 21h1v1h-1zM7 22h1v1h-1zM16 22h1v1h-1zM6 23h1v1h-1zM14 23h2v1h-2zM12 24h2v1h-2zM10 25h2v1h-2zM9 26h1v1h-1z"/><path fill="#d1d3d5" d="M20 10h2v1h-2zM21 11h2v1h-2zM18 12h2v1h-2zM19 13h2v1h-2z"/><path fill="#ffe48a" d="M16 11h1v1h-1zM15 12h3v1h-3zM14 13h3v1h-3zM13 14h3v1h-3zM12 15h3v1h-3zM11 16h3v1h-3zM10 17h3v1h-3zM11 18h1v1h-1z"/><path fill="#ffc21a" d="M17 13h2v1h-2zM16 14h4v1h-4zM15 15h4v1h-4zM14 16h4v1h-4zM13 17h4v1h-4zM12 18h4v1h-4zM12 19h3v1h-3zM13 20h1v1h-1z"/><path fill="#d98a00" d="M19 15h2v1h-2zM18 16h4v1h-4zM17 17h4v1h-4zM16 18h4v1h-4zM15 19h4v1h-4zM14 20h4v1h-4zM14 21h3v1h-3zM15 22h1v1h-1z"/><path fill="#fff1d6" d="M10 18h1v1h-1zM9 19h3v1h-3zM9 20h2v1h-2zM8 21h2v1h-2zM8 22h1v1h-1zM7 23h1v1h-1z"/><path fill="#ffb088" d="M11 20h2v1h-2zM10 21h3v1h-3zM9 22h3v1h-3zM8 23h3v1h-3zM8 24h2v1h-2z"/><path fill="#d9814f" d="M13 21h1v1h-1zM12 22h3v1h-3zM11 23h3v1h-3zM10 24h2v1h-2zM9 25h1v1h-1z"/><path fill="#8f2600" d="M6 24h1v1h-1zM5 25h1v1h-1zM5 26h1v1h-1zM8 26h1v1h-1zM4 27h1v1h-1zM6 27h2v1h-2zM5 28h1v1h-1z"/><path fill="#ff5000" d="M7 24h1v1h-1zM6 25h2v1h-2zM14 25h4v1h-4zM26 25h3v1h-3zM6 26h1v1h-1zM13 26h6v1h-6zM25 26h4v1h-4zM5 27h1v1h-1zM12 27h2v1h-2zM18 27h2v1h-2zM24 27h2v1h-2zM6 28h7v1h-7zM19 28h6v1h-6z"/><path fill="#c43a00" d="M8 25h1v1h-1zM7 26h1v1h-1zM8 29h4v1h-4zM20 29h4v1h-4z"/></svg></span><span class="txt"><small><svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 2h2v1h-2zM3 3h3v1h-3zM2 4h3v1h-3zM1 5h10v1h-10zM1 6h10v1h-10zM2 7h3v1h-3zM3 8h3v1h-3zM4 9h2v1h-2z"/></svg>Previous</small><b><span lang="zh-Hans">我的设计学习之旅</span></b><span>2016.10.29</span></span></a><a class="near new" href="/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html"><span class="stamp" aria-hidden="true"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff5000" d="M12 2h2v1h-2zM12 3h2v1h-2zM12 4h2v1h-2zM5 6h2v1h-2zM19 6h2v1h-2zM5 7h2v1h-2zM19 7h2v1h-2zM1 13h3v1h-3zM1 14h3v1h-3z"/><path fill="#d98a00" d="M11 7h4v1h-4zM9 8h2v1h-2zM15 8h2v1h-2zM8 9h1v1h-1zM17 9h1v1h-1zM7 10h1v1h-1zM18 10h1v1h-1zM7 11h1v1h-1zM18 11h1v1h-1zM6 12h1v1h-1zM19 12h1v1h-1zM6 13h1v1h-1zM19 13h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM7 16h1v1h-1zM7 17h1v1h-1zM8 18h1v1h-1z"/><path fill="#ffe48a" d="M11 8h2v1h-2zM9 9h3v1h-3zM8 10h3v1h-3zM8 11h2v1h-2zM7 12h2v1h-2zM7 13h1v1h-1z"/><path fill="#ffc21a" d="M13 8h2v1h-2zM12 9h5v1h-5zM11 10h7v1h-7zM10 11h8v1h-8zM9 12h4v1h-4zM18 12h1v1h-1zM8 13h4v1h-4zM7 14h4v1h-4zM7 15h3v1h-3zM8 16h1v1h-1zM8 17h1v1h-1z"/><path fill="#1c46b8" d="M13 12h5v1h-5zM12 13h1v1h-1zM18 13h1v1h-1zM11 14h1v1h-1zM19 14h1v1h-1zM10 15h1v1h-1zM20 15h1v1h-1zM9 16h1v1h-1zM21 16h3v1h-3zM9 17h1v1h-1zM21 17h1v1h-1zM24 17h2v1h-2zM9 18h1v1h-1zM26 18h1v1h-1zM6 19h3v1h-3zM27 19h1v1h-1zM5 20h1v1h-1zM27 20h1v1h-1zM4 21h1v1h-1zM27 21h1v1h-1zM3 22h1v1h-1zM28 22h1v1h-1zM3 23h1v1h-1zM28 23h1v1h-1zM3 24h1v1h-1zM28 24h1v1h-1zM3 25h1v1h-1zM28 25h1v1h-1zM3 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM27 27h1v1h-1zM5 28h2v1h-2zM26 28h1v1h-1zM7 29h19v1h-19z"/><path fill="#ffffff" d="M13 13h5v1h-5zM12 14h7v1h-7zM11 15h9v1h-9zM10 16h11v1h-11zM10 17h11v1h-11zM22 17h2v1h-2zM10 18h16v1h-16zM9 19h12v1h-12zM22 19h5v1h-5zM6 20h4v1h-4zM12 20h9v1h-9zM22 20h5v1h-5zM5 21h7v1h-7zM13 21h8v1h-8zM22 21h5v1h-5zM4 22h9v1h-9zM14 22h6v1h-6zM21 22h6v1h-6zM4 23h9v1h-9zM14 23h5v1h-5zM20 23h7v1h-7zM4 24h9v1h-9zM14 24h12v1h-12zM4 25h22v1h-22zM4 26h19v1h-19zM5 27h11v1h-11z"/><path fill="#8cc8ff" d="M21 19h1v1h-1zM10 20h2v1h-2zM21 20h1v1h-1zM12 21h1v1h-1zM21 21h1v1h-1zM13 22h1v1h-1zM20 22h1v1h-1zM27 22h1v1h-1zM13 23h1v1h-1zM19 23h1v1h-1zM27 23h1v1h-1zM13 24h1v1h-1zM26 24h2v1h-2zM26 25h2v1h-2zM23 26h5v1h-5zM16 27h11v1h-11zM7 28h19v1h-19z"/></svg></span><span class="txt"><small>Next<svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M6 2h2v1h-2zM6 3h3v1h-3zM7 4h3v1h-3zM1 5h10v1h-10zM1 6h10v1h-10zM7 7h3v1h-3zM6 8h3v1h-3zM6 9h2v1h-2z"/></svg></small><b><span lang="zh-Hans">Mr.Weather 的故事</span></b><span>2017.05.30</span></span></a></nav>
+<section class="part talk" id="comments"><h2>Comments</h2><div>
+  <p class="note" role="status"><noscript>Comments need JavaScript.</noscript></p>
+  <div id="disqus_thread" data-site="roczhang" data-id="3D-Touch-for-iOS-10-适配指南.html" data-url="http://www.roczhang.com/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html" data-title="3D Touch for iOS 10 适配指南"></div>
+</div></section>
+</main>
+<div class="scrub off" aria-hidden="true"></div>
+<dialog class="zoom"><img alt=""><button class="btn" type="button"><svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 2h2v1h-2zM8 2h2v1h-2zM2 3h3v1h-3zM7 3h3v1h-3zM3 4h6v1h-6zM4 5h4v1h-4zM4 6h4v1h-4zM3 7h6v1h-6zM2 8h3v1h-3zM7 8h3v1h-3zM2 9h2v1h-2zM8 9h2v1h-2z"/></svg><span>Close</span></button></dialog>
+
+<footer class="spec">
+  <div><p class="name">Roc Zhang’s Blog</p></div>
+  <div><h2>Categories</h2><ul><li><a href="/archives/#life">Life</a> 16</li><li><a href="/archives/#code">Code</a> 6</li><li><a href="/archives/#design">Design</a> 1</li><li><a href="/archives/#product">Product</a> 1</li></ul></div>
+  <div><h2>So far</h2><ul><li>24 posts</li><li>51,153 words</li><li>81 photos</li><li>2016.08.14 – 2026.12.23</li></ul></div>
+  <div class="out"><h2>Links</h2><ul><li><a href="/me/">About</a></li><li><a href="https://github.com/RocZhang9673">GitHub</a></li><li><a href="https://twitter.com/roczhang9673">Twitter</a></li><li><a href="http://weibo.com/u/3210801545">Weibo</a></li><li><a href="/atom.xml">RSS</a></li></ul></div>
+  <p class="copy"><span>© 2016 – 2026 Roc Zhang</span><button type="button" id="motion" aria-pressed="true" hidden>Animation: <b>on</b></button></p>
+</footer>
+<script type="module" src="/assets/post.js"></script>
 </body>
 </html>

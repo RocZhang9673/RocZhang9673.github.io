@@ -1,821 +1,89 @@
-<!doctype html>
-
-
-
-  
-
-
-<html class="theme-next mist use-motion" lang="zh-Hans">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
-
-
-
-
-  
-  
-  
-  
-
-  
-    
-    
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-    
-    
-    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
-  
-
-
-
-
-
-
-<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
-
-<link href="/css/main.css?v=5.1.0" rel="stylesheet" type="text/css" />
-
-
-  <meta name="keywords" content="roczhang" />
-
-
-
-
-  
-
-
-  <link rel="alternate" href="/atom.xml" title="Roc Zhang's Blog" type="application/atom+xml" />
-
-
-
-
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=5.1.0" />
-
-
-
-
-
-
-<meta name="description" content="Mr.Weather 是第一个从 0 到 1 完全由我自己完成的 App，因此我也在这个过程中体验到了产品、设计、开发甚至是客服等各个角色。从构建 Mr.Weather 首版雏形至今已经超过一年，我想不如就从这几个身份来聊聊 Mr.Weather 的故事。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr.Weather 的故事 · Roc Zhang’s Blog</title>
+<meta name="description" content="Mr.Weather 是第一个从 0 到 1 完全由我自己完成的 App，因此我也在这个过程中体验到了产品、设计、开发甚至是客服等各个角色。从构建 Mr.Weather 首版雏形至今已经超过一年，我想不如就从这几个身份来聊聊 Mr.Weat">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://www.roczhang.com/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Roc Zhang’s Blog">
 <meta property="og:title" content="Mr.Weather 的故事">
-<meta property="og:url" content="http://www.roczhang.com/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html">
-<meta property="og:site_name" content="Roc Zhang&#39;s Blog">
-<meta property="og:description" content="Mr.Weather 是第一个从 0 到 1 完全由我自己完成的 App，因此我也在这个过程中体验到了产品、设计、开发甚至是客服等各个角色。从构建 Mr.Weather 首版雏形至今已经超过一年，我想不如就从这几个身份来聊聊 Mr.Weather 的故事。">
-<meta property="og:image" content="http://www.roczhang.com/images/mrWeatherStory/banner.png">
-<meta property="og:image" content="http://www.roczhang.com/images/mrWeatherStory/2.png">
-<meta property="og:image" content="http://www.roczhang.com/images/mrWeatherStory/4.png">
-<meta property="og:image" content="http://www.roczhang.com/images/mrWeatherStory/5.png">
-<meta property="og:image" content="http://www.roczhang.com/images/mrWeatherStory/6.png">
-<meta property="og:image" content="http://www.roczhang.com/images/mrWeatherStory/7.png">
+<meta property="og:url" content="https://www.roczhang.com/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html">
+<meta property="og:description" content="Mr.Weather 是第一个从 0 到 1 完全由我自己完成的 App，因此我也在这个过程中体验到了产品、设计、开发甚至是客服等各个角色。从构建 Mr.Weather 首版雏形至今已经超过一年，我想不如就从这几个身份来聊聊 Mr.Weat">
+<meta property="og:image" content="https://www.roczhang.com/images/mrWeatherStory/banner.png">
 <meta property="article:published_time" content="2017-05-30T07:47:32.000Z">
-<meta property="article:modified_time" content="2018-11-10T07:02:11.560Z">
-<meta property="article:author" content="Roc Zhang">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://www.roczhang.com/images/mrWeatherStory/banner.png">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Roc Zhang’s Blog">
+<link rel="icon" href="/assets/icon.svg">
+<script>try { if (localStorage.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('roll') } catch {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300..400&amp;display=swap&amp;text=%E4%B8%80%E4%B8%89%E4%B8%8B%E4%B8%AD%E4%B9%8B%E4%B9%A0%E4%BA%8B%E4%BA%8C%E5%8D%97%E5%9B%9B%E5%A4%A7%E5%AD%A6%E5%BC%8F%E6%88%91%E6%8C%87%E6%95%85%E6%97%85%E6%A8%A1%E7%9A%84%E7%AC%94%E8%AE%A1%E8%AE%B0%E8%AE%BE%E8%B6%8A%E8%B7%A8%E9%80%82%E9%85%8D%EF%BC%88%EF%BC%89%EF%BC%9A">
+<link rel="stylesheet" href="/assets/type.css">
+<link rel="stylesheet" href="/assets/style.css">
+<noscript><style>.js { display: none !important }</style></noscript>
+</head>
+<body class="post">
+<a class="skip" href="#main">Skip to content</a>
 
-
-
-<script type="text/javascript" id="hexo.configurations">
-  var NexT = window.NexT || {};
-  var CONFIG = {
-    root: '/',
-    scheme: 'Mist',
-    sidebar: {"position":"left","display":"post","offset":12,"offset_float":0,"b2t":false,"scrollpercent":false},
-    fancybox: true,
-    motion: true,
-    duoshuo: {
-      userId: 'undefined',
-      author: '博主'
-    },
-    algolia: {
-      applicationID: '',
-      apiKey: '',
-      indexName: '',
-      hits: {"per_page":10},
-      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
-    }
-  };
-</script>
-
-
-
-  <link rel="canonical" href="http://www.roczhang.com/Mr.Weather 的故事.html"/>
-
-
-
-
-
-  <title> Mr.Weather 的故事 | Roc Zhang's Blog </title>
-<meta name="generator" content="Hexo 4.2.1"></head>
-
-<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
-
-  
-
-
-
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  ga('create', 'UA-128981660-1', 'auto');
-  ga('send', 'pageview');
-</script>
-
-
-
-
-
-
-
-
-
-
-
-  
-  
+<header class="top slim"><a class="word" href="/">Roc Zhang’s Blog</a></header>
+<main>
+<article>
+  <section class="device">
     
-  
-
-  <div class="container sidebar-position-left page-post-detail ">
-    <div class="headband"></div>
-
-    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-wrapper">
-  <div class="site-meta ">
-    
-
-    <div class="custom-logo-site-title">
-      <a href="/"  class="brand" rel="start">
-        <span class="logo-line-before"><i></i></span>
-        <span class="site-title">Roc Zhang's Blog</span>
-        <span class="logo-line-after"><i></i></span>
-      </a>
-    </div>
-      
-        <h1 class="site-subtitle" itemprop="description"></h1>
-      
-  </div>
-
-  <div class="site-nav-toggle">
-    <button>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-    </button>
-  </div>
-</div>
-
-<nav class="site-nav">
-  
-
-  
-    <ul id="menu" class="menu">
-      
-        
-        <li class="menu-item menu-item-home">
-          <a href="/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
-            
-            首页
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-categories">
-          <a href="/categories" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-th"></i> <br />
-            
-            分类
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-archives">
-          <a href="/archives" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
-            
-            归档
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-me">
-          <a href="/me" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
-            
-            关于我
-          </a>
-        </li>
-      
-
-      
-    </ul>
-  
-
-  
+<nav class="tabs" aria-label="Main">
+  <a href="/">Home</a>
+  <a href="/archives/">Archive</a>
+  <a href="/me/">About</a>
+  <i></i>
+  <a class="opt" href="https://github.com/RocZhang9673">GitHub</a>
+  <a class="opt" href="/atom.xml">RSS</a>
 </nav>
-
-
-
- </div>
-    </header>
-
-    <main id="main" class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          <div id="content" class="content">
-            
-
-  <div id="posts" class="posts-expand">
-    
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-    <link itemprop="mainEntityOfPage" href="http://www.roczhang.com/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="Roc Zhang">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.png">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Roc Zhang's Blog">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h2 class="post-title" itemprop="name headline">
-            
-            
-              
-                Mr.Weather 的故事
-              
-            
-          </h2>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2017-05-30T15:47:32+08:00">
-                2017-05-30
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-            <span class="post-category" >
-            
-              <span class="post-meta-divider">|</span>
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">分类于</span>
-              
-              
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/Product/" itemprop="url" rel="index">
-                    <span itemprop="name">Product</span>
-                  </a>
-                </span>
-
-                
-                
-              
-            </span>
-          
-
-          
-            
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count disqus-comment-count"
-                        data-disqus-identifier="Mr.Weather 的故事.html" itemprop="commentCount"></span>
-                </a>
-              </span>
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        <p><img src="http://www.roczhang.com/images/mrWeatherStory/banner.png" alt="Markdown preferences pane"></p>
-<p>Mr.Weather 是第一个从 0 到 1 完全由我自己完成的 App，因此我也在这个过程中体验到了产品、设计、开发甚至是客服等各个角色。从构建 Mr.Weather 首版雏形至今已经超过一年，我想不如就从这几个身份来聊聊 Mr.Weather 的故事。</p>
-<a id="more"></a>
-<h2 id="产品"><a href="#产品" class="headerlink" title="产品"></a>产品</h2><h3 id="思路的雏形与改变"><a href="#思路的雏形与改变" class="headerlink" title="思路的雏形与改变"></a>思路的雏形与改变</h3><p>坦白说，开始动手做 Mr.Weather时我甚至没想好到底要做个怎样的产品，这也是为什么中间花费了如此长的时间。甚至于今天看来，雏形和现在的版本完全是两个不同的产品。最开始是在突发奇想下决定要做一个程序员风格的天气 app，实际上就是类似于 Terminal ，直接输入各种命令，完成查询某个城市天气之类的动作。而在这种奇特的思想驱动下，甚至还加入了类似聊天机器人的对话功能。整体风格也是尽力模仿像素风，甚至字体也是用的 Xcode 默认的 Menlo。当时还在大二的我觉得这种感觉很酷，而现如今看起来则是有些惨不忍睹了。<br><img src="http://www.roczhang.com/images/mrWeatherStory/2.png" alt="Markdown preferences pane"></p>
+    <div class="screen lead">
+      <div class="facts"><span class="pic" aria-hidden="true" data-k="Mr.Weather 的故事" data-g="product"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff5000" d="M12 2h2v1h-2zM12 3h2v1h-2zM12 4h2v1h-2zM5 6h2v1h-2zM19 6h2v1h-2zM5 7h2v1h-2zM19 7h2v1h-2zM1 13h3v1h-3zM1 14h3v1h-3z"/><path fill="#d98a00" d="M11 7h4v1h-4zM9 8h2v1h-2zM15 8h2v1h-2zM8 9h1v1h-1zM17 9h1v1h-1zM7 10h1v1h-1zM18 10h1v1h-1zM7 11h1v1h-1zM18 11h1v1h-1zM6 12h1v1h-1zM19 12h1v1h-1zM6 13h1v1h-1zM19 13h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM7 16h1v1h-1zM7 17h1v1h-1zM8 18h1v1h-1z"/><path fill="#ffe48a" d="M11 8h2v1h-2zM9 9h3v1h-3zM8 10h3v1h-3zM8 11h2v1h-2zM7 12h2v1h-2zM7 13h1v1h-1z"/><path fill="#ffc21a" d="M13 8h2v1h-2zM12 9h5v1h-5zM11 10h7v1h-7zM10 11h8v1h-8zM9 12h4v1h-4zM18 12h1v1h-1zM8 13h4v1h-4zM7 14h4v1h-4zM7 15h3v1h-3zM8 16h1v1h-1zM8 17h1v1h-1z"/><path fill="#1c46b8" d="M13 12h5v1h-5zM12 13h1v1h-1zM18 13h1v1h-1zM11 14h1v1h-1zM19 14h1v1h-1zM10 15h1v1h-1zM20 15h1v1h-1zM9 16h1v1h-1zM21 16h3v1h-3zM9 17h1v1h-1zM21 17h1v1h-1zM24 17h2v1h-2zM9 18h1v1h-1zM26 18h1v1h-1zM6 19h3v1h-3zM27 19h1v1h-1zM5 20h1v1h-1zM27 20h1v1h-1zM4 21h1v1h-1zM27 21h1v1h-1zM3 22h1v1h-1zM28 22h1v1h-1zM3 23h1v1h-1zM28 23h1v1h-1zM3 24h1v1h-1zM28 24h1v1h-1zM3 25h1v1h-1zM28 25h1v1h-1zM3 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM27 27h1v1h-1zM5 28h2v1h-2zM26 28h1v1h-1zM7 29h19v1h-19z"/><path fill="#ffffff" d="M13 13h5v1h-5zM12 14h7v1h-7zM11 15h9v1h-9zM10 16h11v1h-11zM10 17h11v1h-11zM22 17h2v1h-2zM10 18h16v1h-16zM9 19h12v1h-12zM22 19h5v1h-5zM6 20h4v1h-4zM12 20h9v1h-9zM22 20h5v1h-5zM5 21h7v1h-7zM13 21h8v1h-8zM22 21h5v1h-5zM4 22h9v1h-9zM14 22h6v1h-6zM21 22h6v1h-6zM4 23h9v1h-9zM14 23h5v1h-5zM20 23h7v1h-7zM4 24h9v1h-9zM14 24h12v1h-12zM4 25h22v1h-22zM4 26h19v1h-19zM5 27h11v1h-11z"/><path fill="#8cc8ff" d="M21 19h1v1h-1zM10 20h2v1h-2zM21 20h1v1h-1zM12 21h1v1h-1zM21 21h1v1h-1zM13 22h1v1h-1zM20 22h1v1h-1zM27 22h1v1h-1zM13 23h1v1h-1zM19 23h1v1h-1zM27 23h1v1h-1zM13 24h1v1h-1zM26 24h2v1h-2zM26 25h2v1h-2zM23 26h5v1h-5zM16 27h11v1h-11zM7 28h19v1h-19z"/></svg></span><ul><li><time datetime="2017-05-30">2017.05.30</time></li><li><a href="/archives/#product">Product</a></li><li>2,749 words</li><li>6 photos</li></ul></div>
+      <div class="intro" id="main" tabindex="-1" lang="zh-Hans"><h1 class="l" data-roll="title"><span lang="zh-Hans">Mr.Weather 的故事</span></h1><p><img loading="lazy" src="/images/mrWeatherStory/banner.png" alt="" width="1400" height="470" style="--w:1400;--r:2.9787"></p>
+<p>Mr.Weather 是第一个从 0 到 1 完全由我自己完成的 App，因此我也在这个过程中体验到了产品、设计、开发甚至是客服等各个角色。从构建 Mr.Weather 首版雏形至今已经超过一年，我想不如就从这几个身份来聊聊 Mr.Weather 的故事。</p></div>
+    </div>
+  </section>
+  <div class="sheet">
+    <nav class="rail" aria-label="In this post" hidden><div class="in"></div></nav>
+    <div class="body">
+      <details class="toc"><summary>Contents</summary><ol><li class=""><a href="#%E4%BA%A7%E5%93%81" lang="zh-Hans">产品</a></li><li class="sub"><a href="#%E6%80%9D%E8%B7%AF%E7%9A%84%E9%9B%8F%E5%BD%A2%E4%B8%8E%E6%94%B9%E5%8F%98" lang="zh-Hans">思路的雏形与改变</a></li><li class="sub"><a href="#%E6%80%9D%E8%80%83" lang="zh-Hans">思考</a></li><li class="sub"><a href="#%E5%85%8B%E5%88%B6" lang="zh-Hans">克制</a></li><li class=""><a href="#%E8%AE%BE%E8%AE%A1" lang="zh-Hans">设计</a></li><li class="sub"><a href="#%E6%B0%94%E8%B4%A8%E4%B8%8E%E8%BF%AD%E4%BB%A3" lang="zh-Hans">气质与迭代</a></li><li class="sub"><a href="#%E5%AD%97%E4%BD%93" lang="zh-Hans">字体</a></li><li class="sub"><a href="#%E5%8A%A8%E7%94%BB" lang="zh-Hans">动画</a></li><li class=""><a href="#%E5%BC%80%E5%8F%91" lang="zh-Hans">开发</a></li><li class="sub"><a href="#%E6%95%B0%E6%8D%AE%E6%BA%90%E4%B8%8E%E8%BF%90%E8%90%A5%E5%8E%8B%E5%8A%9B" lang="zh-Hans">数据源与运营压力</a></li><li class="sub"><a href="#%E5%86%85%E6%B5%8B" lang="zh-Hans">内测</a></li><li class="sub"><a href="#%E4%B8%8A%E6%9E%B6%E5%90%8E%E4%B8%8E%E7%94%A8%E6%88%B7%E5%8F%8D%E9%A6%88" lang="zh-Hans">上架后与用户反馈</a></li><li class=""><a href="#%E5%B0%BE%E5%B7%B4" lang="zh-Hans">尾巴</a></li></ol></details>
+      <div class="prose" lang="zh-Hans"><h2 id="产品"><a href="#产品" class="headerlink" title="产品"></a>产品</h2><h3 id="思路的雏形与改变"><a href="#思路的雏形与改变" class="headerlink" title="思路的雏形与改变"></a>思路的雏形与改变</h3><p>坦白说，开始动手做 Mr.Weather时我甚至没想好到底要做个怎样的产品，这也是为什么中间花费了如此长的时间。甚至于今天看来，雏形和现在的版本完全是两个不同的产品。最开始是在突发奇想下决定要做一个程序员风格的天气 app，实际上就是类似于 Terminal ，直接输入各种命令，完成查询某个城市天气之类的动作。而在这种奇特的思想驱动下，甚至还加入了类似聊天机器人的对话功能。整体风格也是尽力模仿像素风，甚至字体也是用的 Xcode 默认的 Menlo。当时还在大二的我觉得这种感觉很酷，而现如今看起来则是有些惨不忍睹了。<br><img loading="lazy" src="/images/mrWeatherStory/2.png" alt="思路的雏形与改变" width="2800" height="1700" style="--w:2800;--r:1.6471"></p>
 <p>之后大二暑假实习期间的一个晚上去 Kevin 家吃饭，我掏出手机给 Kevin 看了当时的 Mr.Weather。依稀记得 Kevin 说挺有趣但感觉有些自嗨，我认真一想感觉还真的是。就算是程序员，也不会每次想要查温度都要输入一个 weather -temp 呀。</p>
-<h3 id="思考"><a href="#思考" class="headerlink" title="思考"></a>思考</h3><p>在实习结束后，我开始认真考虑究竟应该做一个怎样的天气应用。如同买钻头的人需要的往往不是钻头而是洞，大部分用户查看天气都不是为了研究天气数据，而是想要知道这些数据会怎样影响到自己，自己需要做出怎样的决定。<br>在仔细观察自己和朋友的使用习惯之后，初步将需求划分成两部分：一是经常发生的，有规律的动作，比如我们会在早晨出门前查询天气，通过降雨概率决定要不要带伞，或者通过空气质量指数决定要不要戴口罩，再或者在周五晚上看看周末的天气适不适合安排出游之类。而另一部分则是相对随机的，没有太多规律的动作。比如临出门时天色暗下来了查查当前天气。于是根据这两类需求，我开始重新考虑 Mr.Weather 的 feature。对于第一类规律性的动作，我做了 Mr.Weather 中最重要的一个功能，自定义天气通知。你可以自定义触发通知的条件、监测时间与通知发送时间，如 “当天的空气质量指数大于100时，在早晨提醒我带口罩”，又或是“第二天的降雨概率大于 50% 时，在晚上提醒我装好伞”。这些规律性的动作，就可以完全交给 Mr.Weather 来监控，用户不必每次手动查看了。而对于另一方面的需求，我给出的解决方案是当用户主动查看时，以最直观的方式告诉他所需要的信息。如 App 中包涵了分为四大类别的可定制卡片，拥有实时播报和天气动画的 Widget。并且尽量更直接的告诉用户天气变化趋势以及将带来怎样的影响，而不单是天气数据。<br><img src="http://www.roczhang.com/images/mrWeatherStory/4.png" alt="Markdown preferences pane"></p>
+<h3 id="思考"><a href="#思考" class="headerlink" title="思考"></a>思考</h3><p>在实习结束后，我开始认真考虑究竟应该做一个怎样的天气应用。如同买钻头的人需要的往往不是钻头而是洞，大部分用户查看天气都不是为了研究天气数据，而是想要知道这些数据会怎样影响到自己，自己需要做出怎样的决定。<br>在仔细观察自己和朋友的使用习惯之后，初步将需求划分成两部分：一是经常发生的，有规律的动作，比如我们会在早晨出门前查询天气，通过降雨概率决定要不要带伞，或者通过空气质量指数决定要不要戴口罩，再或者在周五晚上看看周末的天气适不适合安排出游之类。而另一部分则是相对随机的，没有太多规律的动作。比如临出门时天色暗下来了查查当前天气。于是根据这两类需求，我开始重新考虑 Mr.Weather 的 feature。对于第一类规律性的动作，我做了 Mr.Weather 中最重要的一个功能，自定义天气通知。你可以自定义触发通知的条件、监测时间与通知发送时间，如 “当天的空气质量指数大于100时，在早晨提醒我带口罩”，又或是“第二天的降雨概率大于 50% 时，在晚上提醒我装好伞”。这些规律性的动作，就可以完全交给 Mr.Weather 来监控，用户不必每次手动查看了。而对于另一方面的需求，我给出的解决方案是当用户主动查看时，以最直观的方式告诉他所需要的信息。如 App 中包涵了分为四大类别的可定制卡片，拥有实时播报和天气动画的 Widget。并且尽量更直接的告诉用户天气变化趋势以及将带来怎样的影响，而不单是天气数据。<br><img loading="lazy" src="/images/mrWeatherStory/4.png" alt="思考" width="2800" height="1700" style="--w:2800;--r:1.6471"></p>
 <p>每一次增改 feature 都可能让已经完成的设计和代码被放弃重来，甚至让完成进度变成遥遥不可期。在经历了第一版的 Mr.Weather 之后，我也学着更谨慎的面对每一个设想和功能。</p>
 <h3 id="克制"><a href="#克制" class="headerlink" title="克制"></a>克制</h3><p>在考虑其他功能点时我也相对保持克制，引用 Alan 的话说，我非常讨厌 “航母级应用”，所有的生活需求被一个 App 接管是一种非常可怕的事。相比而言我更喜欢目的明确的产品，用起来干脆利落。少即是多的道理谁都会讲，而增加功能却经常是一个思考成本相对更低的选择。而由于 Mr.Weather 是个人作品，所以也有机会更加纯粹，无需面对所谓的 「 KPI 压力 」 吧。</p>
-<h2 id="设计"><a href="#设计" class="headerlink" title="设计"></a>设计</h2><p>我很敬佩那些设计优秀重视细节的产品，这样的产品处处都会充满着设计者的巧思与灵魂。同时我很享受做设计的过程，打开 Sketch 看到一个个 Artboard 排列在屏幕上的感觉总会让人非常愉悦。从自己画下 Mr.Weather 中用到的每一个小图标，到设计调整各个天气动画，甚至是通知提示音，很多细节都需要时间和精力打磨。<br><img src="http://www.roczhang.com/images/mrWeatherStory/5.png" alt="Markdown preferences pane"></p>
-<h3 id="气质与迭代"><a href="#气质与迭代" class="headerlink" title="气质与迭代"></a>气质与迭代</h3><p>设计的理念倒不像产品一样，从开始时我就希望 Mr.Weather 的设计干净明晰。Mr.Weather 的整体配色相对克制，也尽量注意留白。整体由信息驱动，寻求干净开阔。由于在产品构思上的更新导致整个产品有过数次推翻重来，我自己又稍稍有些强迫症，经常会和一个图标、界面死磕，找不到想要的感觉就会再来。单一个设置界面就反反复复改了数版，而至于引导界面、主界面之类则更甚，经常是自己看着不舒服就推倒再来。不过除去做个人作品怕是很难会有这样的时间成本可以让自己打磨了。好在最后的结果自己总体还算比较满意，当然还是有很多不足（比如不少用户甚至都没能找到设置入口）。<br><img src="http://www.roczhang.com/images/mrWeatherStory/6.png" alt="Markdown preferences pane"></p>
+<h2 id="设计"><a href="#设计" class="headerlink" title="设计"></a>设计</h2><p>我很敬佩那些设计优秀重视细节的产品，这样的产品处处都会充满着设计者的巧思与灵魂。同时我很享受做设计的过程，打开 Sketch 看到一个个 Artboard 排列在屏幕上的感觉总会让人非常愉悦。从自己画下 Mr.Weather 中用到的每一个小图标，到设计调整各个天气动画，甚至是通知提示音，很多细节都需要时间和精力打磨。<br><img loading="lazy" src="/images/mrWeatherStory/5.png" alt="设计" width="2800" height="1700" style="--w:2800;--r:1.6471"></p>
+<h3 id="气质与迭代"><a href="#气质与迭代" class="headerlink" title="气质与迭代"></a>气质与迭代</h3><p>设计的理念倒不像产品一样，从开始时我就希望 Mr.Weather 的设计干净明晰。Mr.Weather 的整体配色相对克制，也尽量注意留白。整体由信息驱动，寻求干净开阔。由于在产品构思上的更新导致整个产品有过数次推翻重来，我自己又稍稍有些强迫症，经常会和一个图标、界面死磕，找不到想要的感觉就会再来。单一个设置界面就反反复复改了数版，而至于引导界面、主界面之类则更甚，经常是自己看着不舒服就推倒再来。不过除去做个人作品怕是很难会有这样的时间成本可以让自己打磨了。好在最后的结果自己总体还算比较满意，当然还是有很多不足（比如不少用户甚至都没能找到设置入口）。<br><img loading="lazy" src="/images/mrWeatherStory/6.png" alt="气质与迭代" width="2800" height="1700" style="--w:2800;--r:1.6471"></p>
 <h3 id="字体"><a href="#字体" class="headerlink" title="字体"></a>字体</h3><p>配合 Mr.Weather 整体的气质，我为 Mr.Weather 的英文与数字选择了 Gill Sans 这款字体。Gill Sans 被誉为英国的 Helvetica，甚至在 SHERLOCK 电影前的 BBC 片头里还能见到他的身影。虽然我对字体的了解还非常浅薄，但我很喜欢这款字体那种相对谨慎且平和的气质。在 Sketch 和 iPhone 屏幕上反复比较之后，我觉得 Gill Sans 相对 Open Sans 、Helvetica 等字体与 Mr.Weather 整体更加契合，于是选定了使用 Gill Sans。而中文字体由于考虑到对应用整体大小的控制，所以算是在妥协之下选择了系统默认的苹方。</p>
-<h3 id="动画"><a href="#动画" class="headerlink" title="动画"></a>动画</h3><p>Mr.Weather 的天气动画依然在寻求自然干净的感觉，晴天、阴天、雨天及下雪等场景的动画也遵循 Mr.Weather 整体的配色。 除去较大的天气动画之外，在 App 中我也加入了很多细小的动画。比如下拉菜单时后面背景的逐渐模糊，添加卡片时类似一推滑动的 toggle 动画，天气卡片下方展开分类筛选时的提示用户可以滑动的动画，以及各类 alert 动画等等，都希望能营造出一种自然、干净、利落的体验。<br>Mr.Weather 中的动画在少数地方使用了 Facebook 的 pop 与 Airbnb 的 Lottie，而 95% 以上的动画还是使用了 CoreAnimation 来完成。<br><img src="http://www.roczhang.com/images/mrWeatherStory/7.png" alt="Markdown preferences pane"></p>
+<h3 id="动画"><a href="#动画" class="headerlink" title="动画"></a>动画</h3><p>Mr.Weather 的天气动画依然在寻求自然干净的感觉，晴天、阴天、雨天及下雪等场景的动画也遵循 Mr.Weather 整体的配色。 除去较大的天气动画之外，在 App 中我也加入了很多细小的动画。比如下拉菜单时后面背景的逐渐模糊，添加卡片时类似一推滑动的 toggle 动画，天气卡片下方展开分类筛选时的提示用户可以滑动的动画，以及各类 alert 动画等等，都希望能营造出一种自然、干净、利落的体验。<br>Mr.Weather 中的动画在少数地方使用了 Facebook 的 pop 与 Airbnb 的 Lottie，而 95% 以上的动画还是使用了 CoreAnimation 来完成。<br><img loading="lazy" src="/images/mrWeatherStory/7.png" alt="动画" width="2800" height="1700" style="--w:2800;--r:1.6471"></p>
 <h2 id="开发"><a href="#开发" class="headerlink" title="开发"></a>开发</h2><p>由于自己程序员的主要身份，所以整体开发上的烦恼基本只剩下 Xcode 经常崩溃的自动提示与 Swift 越来越长的编译等待时间。但最重要的天气通知则还是遇到了一些问题。对于如何处理天气通知想过非常多的办法，甚至于一开始打算把所有用户的通知设置保存在 Server 上，由 Server 来处理判断再给客户端发通知。而这种办法对于目前的 Mr.Weather 来说基本不可行。后来还是采取了后台应用刷新和远程静默通知结合的方式来解决。</p>
 <h3 id="数据源与运营压力"><a href="#数据源与运营压力" class="headerlink" title="数据源与运营压力"></a>数据源与运营压力</h3><p>另一件比较烦心的则是天气数据源的选择。先后比较了几个数据源，最后还是选择了一个付费数据源。毕竟准确、及时的数据对于一个天气应用至关重要，也会在很多时候影响用户体验。而在上架时，考虑到 Mr.Weather 目前的完善状况，觉得现在收费还是对用户不太负责的行为，所以选择了免费也没有添加内购选项。后来 Mr.Weather 的日访问突然增长，按次收费的天气接口费用让我措手不及。非常感动的是不少用户都给予了捐助支持，也帮助我在想清 Mr.Weather 的未来之前缓解了不少压力。</p>
 <h3 id="内测"><a href="#内测" class="headerlink" title="内测"></a>内测</h3><p>在 Mr.Weather 上架之前，我先通过 TestFlight 发布了数个测试版本。由于开发者使用时的一些惯性非常容易忽略掉不少问题，所以进行测试非常必要。 Mr.Weather 先后从 0.1 测到 0.7，其中数次都是凌晨新版本通过审核后交由朋友们测试一天，我在当天晚上就会做修改调整，再提交下一版本审核。朋友们给了很多反馈与建议，数次下来 Mr.Weather 的问题也少了很多，方提交到了 AppStore。<br>值得一提的是，作为自己第一次提交给 AppStore 的应用，一次就通过审核了，而且前后一共也只用了两三天的时间，非常意外。</p>
 <h3 id="上架后与用户反馈"><a href="#上架后与用户反馈" class="headerlink" title="上架后与用户反馈"></a>上架后与用户反馈</h3><p>Mr.Weather 于 5 月 18 日上架到了 AppStore ，至今差不多两周的时间。期间最佳排名为国区天气类免费榜第 25 名。而上架之后，阅读每日的反馈与来信也变成一件非常有趣的事情，也正是通过这个渠道，结识到了不少用户甚至是设计师和开发者，感觉非常奇妙。</p>
 <h2 id="尾巴"><a href="#尾巴" class="headerlink" title="尾巴"></a>尾巴</h2><p>从大二开始参与过大大小小的项目开发，在团队中每个人各司其职，相互配合与学习的过程让我非常快乐。而第一次通过 Mr.Weather 完整体验了从 0 到 1 制作一款产品，自己独立掌控产品的方方面面则别有一番感触。这两种体验都让我投入且着迷。<br>我曾想过做设计对一个程序员而言会不会是不务正业，然而上面提到的每一个角色努力的目的都是为了打造出一个更好的产品，之间并没有冲突。而将我的所学所想杂糅并倾注到一款产品中去，不断打磨完善，再实现新的想法，这个过程我想我永远不会觉得无趣。</p>
-<p>我是 Roc Zhang，这就是我的首个独立作品 Mr.Weather。<br>Mr.Weather 官网与下载地址：<a href="http://www.roczhang.com/mr.weather/">http://www.roczhang.com/mr.weather/</a></p>
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-        
-      
-
-      
-        <div class="post-nav">
-          <div class="post-nav-next post-nav-item">
-            
-              <a href="/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html" rel="next" title="3D Touch for iOS 10 适配指南">
-                <i class="fa fa-chevron-left"></i> 3D Touch for iOS 10 适配指南
-              </a>
-            
-          </div>
-
-          <span class="post-nav-divider"></span>
-
-          <div class="post-nav-prev post-nav-item">
-            
-              <a href="/%E8%B7%A8%E8%B6%8A%E5%A4%A7%E4%B8%89.html" rel="prev" title="跨越大三">
-                跨越大三 <i class="fa fa-chevron-right"></i>
-              </a>
-            
-          </div>
-        </div>
-      
-
-      
-      
-    </footer>
-  </article>
-
-
-
-    <div class="post-spread">
-      
-    </div>
-  </div>
-
-
-          </div>
-          
-
-
-          
-  <div class="comments" id="comments">
-    
-      <div id="disqus_thread">
-        <noscript>
-          Please enable JavaScript to view the
-          <a href="https://disqus.com/?ref_noscript" target="_blank" rel="noopener">comments powered by Disqus.</a>
-        </noscript>
-      </div>
-    
-  </div>
-
-
-        </div>
-        
-          
-  
-  <div class="sidebar-toggle">
-    <div class="sidebar-toggle-line-wrap">
-      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
-    </div>
-  </div>
-
-  <aside id="sidebar" class="sidebar">
-    <div class="sidebar-inner">
-
-      
-
-      
-        <ul class="sidebar-nav motion-element">
-          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
-            文章目录
-          </li>
-          <li class="sidebar-nav-overview" data-target="site-overview">
-            站点概览
-          </li>
-        </ul>
-      
-
-      <section class="site-overview sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-          <img class="site-author-image" itemprop="image"
-               src="/images/avatar.png"
-               alt="Roc Zhang" />
-          <p class="site-author-name" itemprop="name">Roc Zhang</p>
-           
-              <p class="site-description motion-element" itemprop="description"></p>
-           
-        </div>
-        <nav class="site-state motion-element">
-
-          
-            <div class="site-state-item site-state-posts">
-              <a href="/archives">
-                <span class="site-state-item-count">24</span>
-                <span class="site-state-item-name">日志</span>
-              </a>
-            </div>
-          
-
-          
-            
-            
-            <div class="site-state-item site-state-categories">
-              <a href="/categories/index.html">
-                <span class="site-state-item-count">4</span>
-                <span class="site-state-item-name">分类</span>
-              </a>
-            </div>
-          
-
-          
-            
-            
-            <div class="site-state-item site-state-tags">
-              
-                <span class="site-state-item-count">2</span>
-                <span class="site-state-item-name">标签</span>
-              
-            </div>
-          
-
-        </nav>
-
-        
-          <div class="feed-link motion-element">
-            <a href="/atom.xml" rel="alternate">
-              <i class="fa fa-rss"></i>
-              RSS
-            </a>
-          </div>
-        
-
-        <div class="links-of-author motion-element">
-          
-            
-              <span class="links-of-author-item">
-                <a href="https://github.com/RocZhang9673" target="_blank" title="GitHub">
-                  
-                    <i class="fa fa-fw fa-github"></i>
-                  
-                  GitHub
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="https://twitter.com/roczhang9673" target="_blank" title="Twitter">
-                  
-                    <i class="fa fa-fw fa-twitter"></i>
-                  
-                  Twitter
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="http://weibo.com/u/3210801545" target="_blank" title="Weibo">
-                  
-                    <i class="fa fa-fw fa-weibo"></i>
-                  
-                  Weibo
-                </a>
-              </span>
-            
-          
-        </div>
-
-        
-        
-
-        
-        
-
-        
-
-
-      </section>
-
-      
-      <!--noindex-->
-        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
-          <div class="post-toc">
-
-            
-              
-            
-
-            
-              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#产品"><span class="nav-number">1.</span> <span class="nav-text">产品</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#思路的雏形与改变"><span class="nav-number">1.1.</span> <span class="nav-text">思路的雏形与改变</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#思考"><span class="nav-number">1.2.</span> <span class="nav-text">思考</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#克制"><span class="nav-number">1.3.</span> <span class="nav-text">克制</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#设计"><span class="nav-number">2.</span> <span class="nav-text">设计</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#气质与迭代"><span class="nav-number">2.1.</span> <span class="nav-text">气质与迭代</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#字体"><span class="nav-number">2.2.</span> <span class="nav-text">字体</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#动画"><span class="nav-number">2.3.</span> <span class="nav-text">动画</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#开发"><span class="nav-number">3.</span> <span class="nav-text">开发</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#数据源与运营压力"><span class="nav-number">3.1.</span> <span class="nav-text">数据源与运营压力</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#内测"><span class="nav-number">3.2.</span> <span class="nav-text">内测</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#上架后与用户反馈"><span class="nav-number">3.3.</span> <span class="nav-text">上架后与用户反馈</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#尾巴"><span class="nav-number">4.</span> <span class="nav-text">尾巴</span></a></li></ol></div>
-            
-
-          </div>
-        </section>
-      <!--/noindex-->
-      
-
-      
-
-    </div>
-  </aside>
-
-
-        
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="footer-inner">
-        <div class="copyright" >
-  
-  &copy;  2016 - 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">Roc Zhang</span>
+<p>我是 Roc Zhang，这就是我的首个独立作品 Mr.Weather。<br>Mr.Weather 官网与下载地址：<a href="/mr.weather/">http://www.roczhang.com/mr.weather/</a></p>
 </div>
-
-
-<div class="powered-by">
-  由 <a class="theme-link" href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 强力驱动
-</div>
-
-<div class="theme-info">
-  主题 -
-  <a class="theme-link" href="https://github.com/iissnan/hexo-theme-next" target="_blank" rel="noopener">
-    NexT.Mist
-  </a>
-</div>
-
-
-        
-
-        
-      </div>
-    </footer>
-
-    
-      <div class="back-to-top">
-        <i class="fa fa-arrow-up"></i>
-        
-      </div>
-    
-
+    </div>
   </div>
-
-  
-
-<script type="text/javascript">
-  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
-    window.Promise = null;
-  }
-</script>
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-  
-  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
-
-  
-  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
-
-  
-  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
-
-  
-  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/utils.js?v=5.1.0"></script>
-
-  <script type="text/javascript" src="/js/src/motion.js?v=5.1.0"></script>
-
-
-
-  
-  
-
-  
-  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.0"></script>
-<script type="text/javascript" src="/js/src/post-details.js?v=5.1.0"></script>
-
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.0"></script>
-
-
-
-  
-
-
-  
-
-    
-      <script id="dsq-count-scr" src="https://roczhang.disqus.com/count.js" async></script>
-    
-
-    
-      <script type="text/javascript">
-        var disqus_config = function () {
-          this.page.url = 'http://www.roczhang.com/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html';
-          this.page.identifier = 'Mr.Weather 的故事.html';
-          this.page.title = 'Mr.Weather 的故事';
-        };
-        var d = document, s = d.createElement('script');
-        s.src = 'https://roczhang.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', '' + +new Date());
-        (d.head || d.body).appendChild(s);
-      </script>
-    
-
-  
-
-
-
-
-	
-
-
-
-
-
-  
-    
-    <script>
-      var cloudTieConfig = {
-        url: document.location.href, 
-        sourceId: "",
-        productKey: "a79c1aa145ae437d8c58e9e10aa1c84a",
-        target: "cloud-tie-wrapper"
-      };
-    </script>
-    <script src="https://img1.ws.126.net/f2e/tie/yun/sdk/loader.js"></script>
-  
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-  
-
-  
-
-  
-
+</article>
+<nav class="ends" aria-label="More posts"><a class="near old" href="/3D-Touch-for-iOS-10-%E9%80%82%E9%85%8D%E6%8C%87%E5%8D%97.html"><span class="stamp" aria-hidden="true"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#55595c" d="M6 1h11v1h-11zM4 2h2v1h-2zM17 2h2v1h-2zM3 3h1v1h-1zM19 3h1v1h-1zM3 4h1v1h-1zM19 4h1v1h-1zM2 5h1v1h-1zM20 5h1v1h-1zM2 6h1v1h-1zM20 6h1v1h-1zM2 7h1v1h-1zM20 7h1v1h-1zM2 8h1v1h-1zM20 8h1v1h-1zM2 9h1v1h-1zM20 9h1v1h-1zM2 10h1v1h-1zM20 10h1v1h-1zM2 11h1v1h-1zM20 11h1v1h-1zM2 12h1v1h-1zM20 12h1v1h-1zM2 13h1v1h-1zM20 13h1v1h-1zM2 14h1v1h-1zM20 14h1v1h-1zM2 15h1v1h-1zM12 15h16v1h-16zM2 16h1v1h-1zM11 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM10 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM10 18h1v1h-1zM29 18h1v1h-1zM2 19h1v1h-1zM10 19h1v1h-1zM29 19h1v1h-1zM2 20h1v1h-1zM10 20h1v1h-1zM29 20h1v1h-1zM2 21h1v1h-1zM10 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM11 22h1v1h-1zM28 22h1v1h-1zM2 23h1v1h-1zM12 23h16v1h-16zM2 24h1v1h-1zM20 24h1v1h-1zM2 25h1v1h-1zM20 25h1v1h-1zM3 26h1v1h-1zM19 26h1v1h-1zM3 27h1v1h-1zM19 27h1v1h-1zM4 28h2v1h-2zM17 28h2v1h-2zM6 29h11v1h-11z"/><path fill="#ffffff" d="M6 2h11v1h-11zM4 3h6v1h-6zM13 3h6v1h-6zM4 4h15v1h-15zM3 5h1v1h-1zM3 6h1v1h-1zM3 7h1v1h-1zM6 7h5v1h-5zM3 8h1v1h-1zM6 8h5v1h-5zM3 9h1v1h-1zM6 9h5v1h-5zM3 10h1v1h-1zM7 10h2v1h-2zM3 11h1v1h-1zM7 11h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM3 14h1v1h-1zM3 15h1v1h-1zM3 16h1v1h-1zM12 16h16v1h-16zM3 17h1v1h-1zM11 17h2v1h-2zM15 17h13v1h-13zM3 18h1v1h-1zM11 18h2v1h-2zM15 18h2v1h-2zM26 18h2v1h-2zM3 19h1v1h-1zM11 19h17v1h-17zM3 20h1v1h-1zM11 20h2v1h-2zM15 20h13v1h-13zM3 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM23 21h5v1h-5zM3 22h1v1h-1zM3 23h1v1h-1zM3 24h8v1h-8zM3 25h7v1h-7zM13 25h6v1h-6zM4 26h6v1h-6zM11 26h1v1h-1zM13 26h5v1h-5zM4 27h6v1h-6zM13 27h4v1h-4z"/><path fill="#979fa5" d="M10 3h3v1h-3zM17 18h9v1h-9zM17 21h6v1h-6zM10 25h3v1h-3zM10 26h1v1h-1zM12 26h1v1h-1zM10 27h3v1h-3z"/><path fill="#2f6bff" d="M4 5h1v1h-1zM13 5h6v1h-6zM14 6h5v1h-5zM18 7h1v1h-1zM18 8h1v1h-1zM18 9h1v1h-1zM14 10h5v1h-5zM14 11h5v1h-5zM14 12h5v1h-5zM4 13h1v1h-1zM13 13h6v1h-6zM4 14h1v1h-1zM13 14h6v1h-6zM4 15h1v1h-1zM9 15h3v1h-3zM4 16h1v1h-1zM9 16h2v1h-2zM4 17h1v1h-1zM4 18h5v1h-5zM4 19h1v1h-1zM4 20h1v1h-1zM13 20h2v1h-2zM4 21h1v1h-1zM13 21h2v1h-2zM4 22h5v1h-5zM4 23h5v1h-5z"/><path fill="#8f2600" d="M5 5h8v1h-8zM4 6h1v1h-1zM13 6h1v1h-1zM4 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM13 8h1v1h-1zM4 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM13 11h1v1h-1zM4 12h1v1h-1zM13 12h1v1h-1zM5 13h8v1h-8z"/><path fill="#d1d3d5" d="M19 5h1v1h-1zM19 6h1v1h-1zM19 7h1v1h-1zM19 8h1v1h-1zM19 9h1v1h-1zM19 10h1v1h-1zM19 11h1v1h-1zM19 12h1v1h-1zM19 13h1v1h-1zM19 14h1v1h-1zM28 17h1v1h-1zM28 18h1v1h-1zM28 19h1v1h-1zM28 20h1v1h-1zM28 21h1v1h-1zM12 22h16v1h-16zM11 24h9v1h-9zM19 25h1v1h-1zM18 26h1v1h-1zM17 27h2v1h-2zM6 28h11v1h-11z"/><path fill="#ff8a4c" d="M5 6h5v1h-5z"/><path fill="#ff5000" d="M10 6h2v1h-2zM5 7h1v1h-1zM11 7h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM11 9h1v1h-1zM5 10h2v1h-2zM9 10h3v1h-3zM5 11h2v1h-2zM8 11h4v1h-4zM13 17h2v1h-2zM13 18h2v1h-2z"/><path fill="#c43a00" d="M12 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM5 12h8v1h-8z"/><path fill="#8cc8ff" d="M14 7h4v1h-4zM14 8h4v1h-4zM14 9h4v1h-4zM5 15h4v1h-4zM5 16h4v1h-4zM5 17h4v1h-4zM5 19h4v1h-4zM5 20h4v1h-4zM5 21h4v1h-4z"/><path fill="#1c46b8" d="M5 14h8v1h-8zM9 17h1v1h-1zM9 18h1v1h-1zM9 19h1v1h-1zM9 20h1v1h-1zM9 21h1v1h-1zM9 22h2v1h-2zM9 23h3v1h-3z"/></svg></span><span class="txt"><small><svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 2h2v1h-2zM3 3h3v1h-3zM2 4h3v1h-3zM1 5h10v1h-10zM1 6h10v1h-10zM2 7h3v1h-3zM3 8h3v1h-3zM4 9h2v1h-2z"/></svg>Previous</small><b><span lang="zh-Hans">3D Touch for iOS 10 适配指南</span></b><span>2017.03.26</span></span></a><a class="near new" href="/%E8%B7%A8%E8%B6%8A%E5%A4%A7%E4%B8%89.html"><span class="stamp" aria-hidden="true"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a2e1a" d="M24 3h5v1h-5zM23 4h1v1h-1zM29 4h1v1h-1zM22 5h1v1h-1zM30 5h1v1h-1zM22 6h1v1h-1zM30 6h1v1h-1zM23 7h1v1h-1zM29 7h1v1h-1zM23 8h1v1h-1zM29 8h1v1h-1zM22 9h8v1h-8zM21 10h1v1h-1zM30 10h1v1h-1zM21 11h1v1h-1zM30 11h1v1h-1zM21 12h1v1h-1zM30 12h1v1h-1zM22 13h1v1h-1zM29 13h1v1h-1zM22 14h1v1h-1zM29 14h1v1h-1zM23 15h6v1h-6z"/><path fill="#c08457" d="M24 4h4v1h-4zM23 5h1v1h-1zM29 5h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM24 7h1v1h-1zM28 7h1v1h-1zM24 8h1v1h-1zM28 8h1v1h-1zM29 10h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM22 12h7v1h-7zM24 13h1v1h-1zM27 13h1v1h-1zM23 14h5v1h-5z"/><path fill="#8a4b2a" d="M28 4h1v1h-1zM23 11h2v1h-2zM26 11h2v1h-2zM29 11h1v1h-1zM29 12h1v1h-1zM23 13h1v1h-1zM25 13h2v1h-2zM28 13h1v1h-1zM28 14h1v1h-1z"/><path fill="#fff1d6" d="M24 5h5v1h-5zM24 6h5v1h-5zM25 7h3v1h-3zM25 8h3v1h-3zM22 10h7v1h-7z"/><path fill="#55595c" d="M19 7h2v1h-2zM16 8h3v1h-3zM21 8h1v1h-1zM6 9h3v1h-3zM19 9h1v1h-1zM6 10h1v1h-1zM10 10h5v1h-5zM20 10h1v1h-1zM6 11h7v1h-7zM5 17h4v1h-4zM24 17h3v1h-3zM3 18h2v1h-2zM27 18h2v1h-2zM2 19h1v1h-1zM29 19h1v1h-1zM2 20h1v1h-1zM19 20h1v1h-1zM29 20h1v1h-1zM1 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM30 21h1v1h-1zM1 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM30 22h1v1h-1zM1 23h1v1h-1zM10 23h3v1h-3zM16 23h3v1h-3zM30 23h1v1h-1zM1 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM30 24h1v1h-1zM1 25h1v1h-1zM13 25h2v1h-2zM18 25h1v1h-1zM30 25h1v1h-1zM2 26h1v1h-1zM12 26h1v1h-1zM19 26h1v1h-1zM29 26h1v1h-1zM2 27h1v1h-1zM12 27h1v1h-1zM19 27h1v1h-1zM29 27h1v1h-1zM3 28h2v1h-2zM10 28h2v1h-2zM20 28h2v1h-2zM27 28h2v1h-2zM5 29h5v1h-5zM22 29h5v1h-5z"/><path fill="#d1d3d5" d="M19 8h2v1h-2zM20 9h2v1h-2zM26 18h1v1h-1zM11 19h1v1h-1zM27 19h2v1h-2zM11 20h1v1h-1zM28 20h1v1h-1zM12 21h1v1h-1zM29 21h1v1h-1zM14 22h1v1h-1zM29 22h1v1h-1zM13 23h3v1h-3zM14 24h1v1h-1zM2 25h1v1h-1zM19 25h1v1h-1zM3 26h1v1h-1zM20 26h1v1h-1zM3 27h2v1h-2zM20 27h2v1h-2zM5 28h2v1h-2zM22 28h2v1h-2z"/><path fill="#231f20" d="M16 9h3v1h-3zM13 11h1v1h-1zM7 12h5v1h-5z"/><path fill="#979fa5" d="M7 10h3v1h-3zM12 12h1v1h-1zM12 13h1v1h-1zM7 19h1v1h-1zM7 20h1v1h-1zM3 23h3v1h-3zM20 23h3v1h-3zM26 23h4v1h-4zM29 24h1v1h-1zM7 25h1v1h-1zM12 25h1v1h-1zM24 25h1v1h-1zM29 25h1v1h-1zM7 26h1v1h-1zM11 26h1v1h-1zM24 26h1v1h-1zM28 26h1v1h-1zM7 27h1v1h-1zM10 27h2v1h-2zM24 27h1v1h-1zM27 27h2v1h-2zM7 28h3v1h-3zM24 28h3v1h-3z"/><path fill="#1c46b8" d="M20 11h1v1h-1zM20 12h1v1h-1zM13 13h8v1h-8zM11 14h1v1h-1zM10 15h1v1h-1zM13 15h8v1h-8zM22 15h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM9 18h1v1h-1zM11 18h2v1h-2zM14 18h1v1h-1zM18 18h1v1h-1zM20 18h2v1h-2zM23 18h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM7 22h1v1h-1zM9 22h4v1h-4zM16 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM6 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM7 24h6v1h-6zM24 24h1v1h-1z"/><path fill="#8cc8ff" d="M21 13h1v1h-1zM13 14h3v1h-3z"/><path fill="#2f6bff" d="M12 14h1v1h-1zM16 14h6v1h-6zM11 15h2v1h-2zM21 15h1v1h-1zM11 16h2v1h-2zM21 16h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM18 19h1v1h-1zM23 19h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM23 20h1v1h-1zM8 21h1v1h-1zM16 21h1v1h-1zM23 21h1v1h-1zM8 22h1v1h-1zM24 22h1v1h-1zM7 23h3v1h-3zM24 23h1v1h-1z"/><path fill="#ffffff" d="M5 18h4v1h-4zM24 18h2v1h-2zM3 19h2v1h-2zM20 19h2v1h-2zM3 20h1v1h-1zM20 20h1v1h-1zM2 21h1v1h-1zM19 21h1v1h-1zM2 22h1v1h-1zM19 22h1v1h-1zM2 23h1v1h-1zM19 23h1v1h-1zM2 24h1v1h-1zM19 24h1v1h-1z"/></svg></span><span class="txt"><small>Next<svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M6 2h2v1h-2zM6 3h3v1h-3zM7 4h3v1h-3zM1 5h10v1h-10zM1 6h10v1h-10zM7 7h3v1h-3zM6 8h3v1h-3zM6 9h2v1h-2z"/></svg></small><b><span lang="zh-Hans">跨越大三</span></b><span>2017.11.26</span></span></a></nav>
+<section class="part talk" id="comments"><h2>Comments</h2><div>
+  <p class="note" role="status"><noscript>Comments need JavaScript.</noscript></p>
+  <div id="disqus_thread" data-site="roczhang" data-id="Mr.Weather 的故事.html" data-url="http://www.roczhang.com/Mr.Weather%20%E7%9A%84%E6%95%85%E4%BA%8B.html" data-title="Mr.Weather 的故事"></div>
+</div></section>
+</main>
+<div class="scrub off" aria-hidden="true"></div>
+<dialog class="zoom"><img alt=""><button class="btn" type="button"><svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 2h2v1h-2zM8 2h2v1h-2zM2 3h3v1h-3zM7 3h3v1h-3zM3 4h6v1h-6zM4 5h4v1h-4zM4 6h4v1h-4zM3 7h6v1h-6zM2 8h3v1h-3zM7 8h3v1h-3zM2 9h2v1h-2zM8 9h2v1h-2z"/></svg><span>Close</span></button></dialog>
+
+<footer class="spec">
+  <div><p class="name">Roc Zhang’s Blog</p></div>
+  <div><h2>Categories</h2><ul><li><a href="/archives/#life">Life</a> 16</li><li><a href="/archives/#code">Code</a> 6</li><li><a href="/archives/#design">Design</a> 1</li><li><a href="/archives/#product">Product</a> 1</li></ul></div>
+  <div><h2>So far</h2><ul><li>24 posts</li><li>51,153 words</li><li>81 photos</li><li>2016.08.14 – 2026.12.23</li></ul></div>
+  <div class="out"><h2>Links</h2><ul><li><a href="/me/">About</a></li><li><a href="https://github.com/RocZhang9673">GitHub</a></li><li><a href="https://twitter.com/roczhang9673">Twitter</a></li><li><a href="http://weibo.com/u/3210801545">Weibo</a></li><li><a href="/atom.xml">RSS</a></li></ul></div>
+  <p class="copy"><span>© 2016 – 2026 Roc Zhang</span><button type="button" id="motion" aria-pressed="true" hidden>Animation: <b>on</b></button></p>
+</footer>
+<script type="module" src="/assets/post.js"></script>
 </body>
 </html>

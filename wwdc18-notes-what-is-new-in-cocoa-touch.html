@@ -1,388 +1,54 @@
-<!doctype html>
-
-
-
-  
-
-
-<html class="theme-next mist use-motion" lang="zh-Hans">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-
-
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
-
-
-
-
-  
-  
-  
-  
-
-  
-    
-    
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-    
-    
-    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
-  
-
-
-
-
-
-
-<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
-
-<link href="/css/main.css?v=5.1.0" rel="stylesheet" type="text/css" />
-
-
-  <meta name="keywords" content="roczhang" />
-
-
-
-
-  
-
-
-  <link rel="alternate" href="/atom.xml" title="Roc Zhang's Blog" type="application/atom+xml" />
-
-
-
-
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=5.1.0" />
-
-
-
-
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WWDC18 Notes - What's New in Cocoa Touch · Roc Zhang’s Blog</title>
 <meta name="description" content="WWDC18 - Session 202 笔记">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://www.roczhang.com/wwdc18-notes-what-is-new-in-cocoa-touch.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="WWDC18 Notes - What&#39;s New in Cocoa Touch">
-<meta property="og:url" content="http://www.roczhang.com/wwdc18-notes-what-is-new-in-cocoa-touch.html">
-<meta property="og:site_name" content="Roc Zhang&#39;s Blog">
+<meta property="og:site_name" content="Roc Zhang’s Blog">
+<meta property="og:title" content="WWDC18 Notes - What's New in Cocoa Touch">
+<meta property="og:url" content="https://www.roczhang.com/wwdc18-notes-what-is-new-in-cocoa-touch.html">
 <meta property="og:description" content="WWDC18 - Session 202 笔记">
 <meta property="og:image" content="https://www.roczhang.com/images/wwdc18-notes-what-is-new-in-cocoa-touch/1.png">
-<meta property="og:image" content="https://www.roczhang.com/images/wwdc18-notes-what-is-new-in-cocoa-touch/2.png">
-<meta property="og:image" content="https://www.roczhang.com/images/wwdc18-notes-what-is-new-in-cocoa-touch/3.png">
 <meta property="article:published_time" content="2018-06-11T23:30:13.000Z">
-<meta property="article:modified_time" content="2018-11-10T07:02:11.562Z">
-<meta property="article:author" content="Roc Zhang">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://www.roczhang.com/images/wwdc18-notes-what-is-new-in-cocoa-touch/1.png">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Roc Zhang’s Blog">
+<link rel="icon" href="/assets/icon.svg">
+<script>try { if (localStorage.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('roll') } catch {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300..400&amp;display=swap&amp;text=%E4%B8%80%E4%B8%89%E4%B8%8B%E4%B8%AD%E4%B9%8B%E4%B9%A0%E4%BA%8B%E4%BA%8C%E5%8D%97%E5%9B%9B%E5%A4%A7%E5%AD%A6%E5%BC%8F%E6%88%91%E6%8C%87%E6%95%85%E6%97%85%E6%A8%A1%E7%9A%84%E7%AC%94%E8%AE%A1%E8%AE%B0%E8%AE%BE%E8%B6%8A%E8%B7%A8%E9%80%82%E9%85%8D%EF%BC%88%EF%BC%89%EF%BC%9A">
+<link rel="stylesheet" href="/assets/type.css">
+<link rel="stylesheet" href="/assets/style.css">
+<noscript><style>.js { display: none !important }</style></noscript>
+</head>
+<body class="post">
+<a class="skip" href="#main">Skip to content</a>
 
-
-
-<script type="text/javascript" id="hexo.configurations">
-  var NexT = window.NexT || {};
-  var CONFIG = {
-    root: '/',
-    scheme: 'Mist',
-    sidebar: {"position":"left","display":"post","offset":12,"offset_float":0,"b2t":false,"scrollpercent":false},
-    fancybox: true,
-    motion: true,
-    duoshuo: {
-      userId: 'undefined',
-      author: '博主'
-    },
-    algolia: {
-      applicationID: '',
-      apiKey: '',
-      indexName: '',
-      hits: {"per_page":10},
-      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
-    }
-  };
-</script>
-
-
-
-  <link rel="canonical" href="http://www.roczhang.com/wwdc18-notes-what-is-new-in-cocoa-touch.html"/>
-
-
-
-
-
-  <title> WWDC18 Notes - What's New in Cocoa Touch | Roc Zhang's Blog </title>
-<meta name="generator" content="Hexo 4.2.1"></head>
-
-<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
-
-  
-
-
-
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  ga('create', 'UA-128981660-1', 'auto');
-  ga('send', 'pageview');
-</script>
-
-
-
-
-
-
-
-
-
-
-
-  
-  
+<header class="top slim"><a class="word" href="/">Roc Zhang’s Blog</a></header>
+<main>
+<article>
+  <section class="device">
     
-  
-
-  <div class="container sidebar-position-left page-post-detail ">
-    <div class="headband"></div>
-
-    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-wrapper">
-  <div class="site-meta ">
-    
-
-    <div class="custom-logo-site-title">
-      <a href="/"  class="brand" rel="start">
-        <span class="logo-line-before"><i></i></span>
-        <span class="site-title">Roc Zhang's Blog</span>
-        <span class="logo-line-after"><i></i></span>
-      </a>
-    </div>
-      
-        <h1 class="site-subtitle" itemprop="description"></h1>
-      
-  </div>
-
-  <div class="site-nav-toggle">
-    <button>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-    </button>
-  </div>
-</div>
-
-<nav class="site-nav">
-  
-
-  
-    <ul id="menu" class="menu">
-      
-        
-        <li class="menu-item menu-item-home">
-          <a href="/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
-            
-            首页
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-categories">
-          <a href="/categories" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-th"></i> <br />
-            
-            分类
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-archives">
-          <a href="/archives" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
-            
-            归档
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-me">
-          <a href="/me" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
-            
-            关于我
-          </a>
-        </li>
-      
-
-      
-    </ul>
-  
-
-  
+<nav class="tabs" aria-label="Main">
+  <a href="/">Home</a>
+  <a href="/archives/">Archive</a>
+  <a href="/me/">About</a>
+  <i></i>
+  <a class="opt" href="https://github.com/RocZhang9673">GitHub</a>
+  <a class="opt" href="/atom.xml">RSS</a>
 </nav>
-
-
-
- </div>
-    </header>
-
-    <main id="main" class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          <div id="content" class="content">
-            
-
-  <div id="posts" class="posts-expand">
-    
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal " itemscope itemtype="http://schema.org/Article">
-    <link itemprop="mainEntityOfPage" href="http://www.roczhang.com/wwdc18-notes-what-is-new-in-cocoa-touch.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="Roc Zhang">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.png">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Roc Zhang's Blog">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h2 class="post-title" itemprop="name headline">
-            
-            
-              
-                WWDC18 Notes - What's New in Cocoa Touch
-              
-            
-          </h2>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2018-06-12T07:30:13+08:00">
-                2018-06-12
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-            <span class="post-category" >
-            
-              <span class="post-meta-divider">|</span>
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-folder-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">分类于</span>
-              
-              
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/Code/" itemprop="url" rel="index">
-                    <span itemprop="name">Code</span>
-                  </a>
-                </span>
-
-                
-                
-              
-            </span>
-          
-
-          
-            
-              <span class="post-comments-count">
-                <span class="post-meta-divider">|</span>
-                <span class="post-meta-item-icon">
-                  <i class="fa fa-comment-o"></i>
-                </span>
-                <a href="/wwdc18-notes-what-is-new-in-cocoa-touch.html#comments" itemprop="discussionUrl">
-                  <span class="post-comments-count disqus-comment-count"
-                        data-disqus-identifier="wwdc18-notes-what-is-new-in-cocoa-touch.html" itemprop="commentCount"></span>
-                </a>
-              </span>
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        <p><a href="https://developer.apple.com/videos/play/wwdc2018/202/" target="_blank" rel="external">WWDC18 - Session 202</a> 笔记<br><a id="more"></a></p>
-<p>在 iOS 12 中，Apple 进一步增强了 Cocoa Touch 框架，着重提高了应用的性能表现，同时也带来了不少新功能。在 What’s New in Cocoa Touch 中，对性能上的最佳实践、安全改进、多尺寸与形状屏幕的适配工具、用于 iMessage Apps 的新 API、Siri Shortcuts 以及 Swift 优化等方面进行了概括介绍。</p>
+    <div class="screen lead">
+      <div class="facts"><span class="pic" aria-hidden="true" data-k="wwdc18-notes-what-is-new-in-cocoa-touch" data-g="code"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#979fa5" d="M8 1h1v1h-1zM14 1h1v1h-1zM8 2h2v1h-2zM14 2h2v1h-2zM9 3h2v1h-2zM15 3h2v1h-2zM10 4h2v1h-2zM16 4h2v1h-2zM10 5h2v1h-2zM16 5h2v1h-2zM10 6h1v1h-1zM16 6h2v1h-2zM16 7h1v1h-1zM6 8h5v1h-5zM5 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1z"/><path fill="#ffffff" d="M6 9h5v1h-5zM5 10h7v1h-7zM6 11h5v1h-5zM13 12h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM9 21h5v1h-5zM9 22h5v1h-5zM10 23h3v1h-3zM11 24h1v1h-1z"/><path fill="#1c46b8" d="M12 9h4v1h-4zM16 10h3v1h-3zM19 11h1v1h-1zM3 12h1v1h-1zM20 12h1v1h-1zM2 13h1v1h-1zM21 13h1v1h-1zM2 14h1v1h-1zM21 14h1v1h-1zM2 15h1v1h-1zM20 15h5v1h-5zM2 16h1v1h-1zM19 16h3v1h-3zM25 16h2v1h-2zM2 17h1v1h-1zM19 17h3v1h-3zM27 17h1v1h-1zM2 18h1v1h-1zM19 18h6v1h-6zM27 18h1v1h-1zM2 19h1v1h-1zM19 19h3v1h-3zM25 19h1v1h-1zM28 19h1v1h-1zM2 20h1v1h-1zM19 20h3v1h-3zM25 20h1v1h-1zM28 20h1v1h-1zM2 21h1v1h-1zM19 21h3v1h-3zM25 21h1v1h-1zM28 21h1v1h-1zM2 22h1v1h-1zM19 22h3v1h-3zM25 22h1v1h-1zM28 22h1v1h-1zM2 23h1v1h-1zM19 23h6v1h-6zM27 23h1v1h-1zM2 24h1v1h-1zM19 24h3v1h-3zM26 24h2v1h-2zM2 25h1v1h-1zM19 25h8v1h-8zM2 26h1v1h-1zM19 26h6v1h-6zM3 27h1v1h-1zM19 27h2v1h-2zM4 28h2v1h-2zM18 28h2v1h-2zM6 29h12v1h-12z"/><path fill="#d9587a" d="M13 10h3v1h-3zM16 11h1v1h-1zM17 12h1v1h-1zM16 13h2v1h-2zM12 14h1v1h-1zM14 14h3v1h-3zM13 15h3v1h-3z"/><path fill="#d1d3d5" d="M5 11h1v1h-1zM5 12h6v1h-6zM6 13h4v1h-4z"/><path fill="#55595c" d="M12 11h1v1h-1zM12 12h1v1h-1zM4 13h1v1h-1zM11 13h1v1h-1zM5 14h6v1h-6z"/><path fill="#ff9eb0" d="M13 11h3v1h-3zM14 12h3v1h-3zM12 13h4v1h-4zM13 14h1v1h-1z"/><path fill="#8cc8ff" d="M17 11h2v1h-2zM18 12h2v1h-2zM3 13h1v1h-1zM19 13h2v1h-2zM3 14h2v1h-2zM19 14h2v1h-2zM4 15h2v1h-2zM18 15h2v1h-2zM5 16h3v1h-3zM15 16h4v1h-4zM22 16h2v1h-2zM8 17h8v1h-8zM5 19h1v1h-1zM5 20h1v1h-1zM5 21h1v1h-1zM5 22h1v1h-1zM5 23h1v1h-1zM5 24h1v1h-1z"/><path fill="#8a4b2a" d="M18 13h1v1h-1zM11 14h1v1h-1zM17 14h2v1h-2zM6 15h7v1h-7zM16 15h2v1h-2zM11 16h4v1h-4z"/><path fill="#2f6bff" d="M3 15h1v1h-1zM3 16h2v1h-2zM24 16h1v1h-1zM3 17h5v1h-5zM16 17h3v1h-3zM22 17h5v1h-5zM3 18h16v1h-16zM25 18h2v1h-2zM3 19h2v1h-2zM6 19h13v1h-13zM26 19h2v1h-2zM3 20h2v1h-2zM6 20h4v1h-4zM11 20h1v1h-1zM13 20h6v1h-6zM26 20h2v1h-2zM3 21h2v1h-2zM6 21h3v1h-3zM14 21h5v1h-5zM26 21h2v1h-2zM3 22h2v1h-2zM6 22h3v1h-3zM14 22h5v1h-5zM26 22h2v1h-2zM3 23h2v1h-2zM6 23h4v1h-4zM13 23h6v1h-6zM25 23h2v1h-2zM3 24h2v1h-2zM6 24h5v1h-5zM12 24h7v1h-7zM22 24h4v1h-4zM3 25h16v1h-16zM3 26h16v1h-16zM4 27h15v1h-15zM6 28h12v1h-12z"/><path fill="#c08457" d="M8 16h3v1h-3z"/></svg></span><ul><li><time datetime="2018-06-12">2018.06.12</time></li><li><a href="/archives/#code">Code</a></li><li>1,648 words</li><li>3 photos</li></ul></div>
+      <div class="intro" id="main" tabindex="-1" lang="zh-Hans"><h1 class="m" data-roll="title"><span lang="en">WWDC18 Notes - What's New in Cocoa Touch</span></h1><p><a href="https://developer.apple.com/videos/play/wwdc2018/202/" target="_blank" rel="external">WWDC18 - Session 202</a> 笔记</p></div>
+    </div>
+  </section>
+  <div class="sheet">
+    <nav class="rail" aria-label="In this post" hidden><div class="in"></div></nav>
+    <div class="body">
+      <details class="toc"><summary>Contents</summary><ol><li class=""><a href="#Framework-Updates" lang="en">Framework Updates</a></li><li class="sub"><a href="#Performance" lang="en">Performance</a></li><li class="sub"><a href="#Swiftification" lang="en">Swiftification</a></li><li class="sub"><a href="#NSSecureCoding" lang="en">NSSecureCoding</a></li><li class=""><a href="#API-Enhancements" lang="en">API Enhancements</a></li><li class="sub"><a href="#Notifications" lang="en">Notifications</a></li><li class="sub"><a href="#Messages" lang="en">Messages</a></li><li class="sub"><a href="#Automatic-Passwords-and-Security-Code-AutoFill" lang="en">Automatic Passwords and Security Code AutoFill</a></li><li class="sub"><a href="#Safe-Area" lang="en">Safe Area</a></li><li class=""><a href="#Siri-shortcuts" lang="en">Siri shortcuts</a></li><li class="sub"><a href="#NSUserActivity" lang="en">NSUserActivity</a></li><li class="sub"><a href="#Intents" lang="en">Intents</a></li></ol></details>
+      <div class="prose" lang="zh-Hans"><p>在 iOS 12 中，Apple 进一步增强了 Cocoa Touch 框架，着重提高了应用的性能表现，同时也带来了不少新功能。在 What’s New in Cocoa Touch 中，对性能上的最佳实践、安全改进、多尺寸与形状屏幕的适配工具、用于 iMessage Apps 的新 API、Siri Shortcuts 以及 Swift 优化等方面进行了概括介绍。</p>
 <h2 id="Framework-Updates"><a href="#Framework-Updates" class="headerlink" title="Framework Updates"></a>Framework Updates</h2><h3 id="Performance"><a href="#Performance" class="headerlink" title="Performance"></a>Performance</h3><p>此 Session 中主要通过 Scrolling、Memory 以及 Auto Layout 三个方面介绍了 iOS 12 中的性能改进。</p>
 <h4 id="Scrolling"><a href="#Scrolling" class="headerlink" title="Scrolling"></a>Scrolling</h4><p>首先通过 UITableView 举例，介绍 UIKit 中滑动加载的常见流程：</p>
 <ul>
@@ -391,9 +57,9 @@
 <li>系统在 cell 上调用 <code>layoutSubviews</code> 方法，对 cell 中的内容进行布局。</li>
 <li>系统在 cell 上调用 <code>draw</code> 方法。</li>
 </ul>
-<p>以上所有这些事务都必须在一次刷新间隔中完成，才能够保证流畅的滚动不掉帧。在 120 Hz 的 iPad Pro 上，间隔时间更短，所以需要尽可能快速的完成这些工作。在 iOS 10 中，UIKit 引入了 <code>UITableViewDataSourcePrefetching Protocol</code> 预加载，实现 <code>prefetchRowsAt</code> 方法之后，就能够提前在后台进行数据准备工作以提升性能表现，但加载当前 cell与预加载将来要显示的数据会同时发生。而在 iOS 12 中，将预加载工作放在了加载 cell 完成之后进行，如下图所示。<br><img src="https://www.roczhang.com/images/wwdc18-notes-what-is-new-in-cocoa-touch/1.png" alt="Markdown preferences pane"><br>同时，在先前的版本中，从简单开销小的内容滑动到复杂开销大的内容时，由于 CPU 性能调度器进行调度需要时间，因此可能会造成卡顿。而在 iOS 12 中，会更加智能的进行 CPU 调度，由上层 UIKit 通知 CPU 准备调度，预先估算在 deadline 之前需要多少 CPU 性能来满足需求，进一步提升滑动流畅度。这些改进都无需开发者做额外的适配工作即可获得性能提升，但开发者仍应尽可能控制并减少开销时间。 </p>
-<h4 id="Memory"><a href="#Memory" class="headerlink" title="Memory"></a>Memory</h4><p>关注内存的原因在于 Memory Is Performance。当应用发出较大的内存请求而处于 Free 状态的内存不够时，系统就需要从其他 App 与系统使用的内存中挪出部分试图满足需求。但腾出其他 App 占用的内存并不代表对自己的 App 没有影响，内核需要做很多工作花费 CPU 时间来准备出需要的内存，因此需要花费时间进行等待。减少内存占用有很多方法，但 iOS 12 中带来了一项新技术 - Automatic Backing Store。根据图像中的信息自动减少色彩位深度以减少内存占用。<br><img src="https://www.roczhang.com/images/wwdc18-notes-what-is-new-in-cocoa-touch/2.png" alt="Markdown preferences pane"><br>在 iOS 12 中，<code>UIView.draw()</code>、<code>UIGraphicsImageRenderer</code>以及<code>UIGraphicsImageRendererFormat.Range</code>会默认启用。在 <a href="https://developer.apple.com/videos/play/wwdc2018/219/" target="_blank" rel="external">Session 219 - Image and Graphics Best Practices</a> 中，Apple 详细介绍了 Automatic Backing Store 的内容。</p>
-<h4 id="Auto-Layout"><a href="#Auto-Layout" class="headerlink" title="Auto Layout"></a>Auto Layout</h4><p>在 iOS 12 中，Auto Layout 有了巨大的变化，在默认情况下都会变得更快。在处理较基础的独立同层视图布局约束时，在原先随视图数量计算耗时线性增长的基础上进一步减小了耗时。而在计算相互依赖的同层视图布局约束、嵌套的视图布局约束时，iOS 12 将原先随视图数量计算耗时指数级增长优化至了线性增长。如下图所示：<br><img src="https://www.roczhang.com/images/wwdc18-notes-what-is-new-in-cocoa-touch/3.png" alt="Markdown preferences pane"><br>在 <a href="https://developer.apple.com/videos/play/wwdc2018/220/" target="_blank" rel="external">Session 220 - High Performance Auto Layout</a> 中对此做了更详细的介绍。</p>
+<p>以上所有这些事务都必须在一次刷新间隔中完成，才能够保证流畅的滚动不掉帧。在 120 Hz 的 iPad Pro 上，间隔时间更短，所以需要尽可能快速的完成这些工作。在 iOS 10 中，UIKit 引入了 <code>UITableViewDataSourcePrefetching Protocol</code> 预加载，实现 <code>prefetchRowsAt</code> 方法之后，就能够提前在后台进行数据准备工作以提升性能表现，但加载当前 cell与预加载将来要显示的数据会同时发生。而在 iOS 12 中，将预加载工作放在了加载 cell 完成之后进行，如下图所示。<br><img loading="lazy" src="/images/wwdc18-notes-what-is-new-in-cocoa-touch/1.png" alt="Scrolling" width="710" height="550" style="--w:710;--r:1.2909"><br>同时，在先前的版本中，从简单开销小的内容滑动到复杂开销大的内容时，由于 CPU 性能调度器进行调度需要时间，因此可能会造成卡顿。而在 iOS 12 中，会更加智能的进行 CPU 调度，由上层 UIKit 通知 CPU 准备调度，预先估算在 deadline 之前需要多少 CPU 性能来满足需求，进一步提升滑动流畅度。这些改进都无需开发者做额外的适配工作即可获得性能提升，但开发者仍应尽可能控制并减少开销时间。 </p>
+<h4 id="Memory"><a href="#Memory" class="headerlink" title="Memory"></a>Memory</h4><p>关注内存的原因在于 Memory Is Performance。当应用发出较大的内存请求而处于 Free 状态的内存不够时，系统就需要从其他 App 与系统使用的内存中挪出部分试图满足需求。但腾出其他 App 占用的内存并不代表对自己的 App 没有影响，内核需要做很多工作花费 CPU 时间来准备出需要的内存，因此需要花费时间进行等待。减少内存占用有很多方法，但 iOS 12 中带来了一项新技术 - Automatic Backing Store。根据图像中的信息自动减少色彩位深度以减少内存占用。<br><img loading="lazy" src="/images/wwdc18-notes-what-is-new-in-cocoa-touch/2.png" alt="Memory" width="710" height="661" style="--w:710;--r:1.0741"><br>在 iOS 12 中，<code>UIView.draw()</code>、<code>UIGraphicsImageRenderer</code>以及<code>UIGraphicsImageRendererFormat.Range</code>会默认启用。在 <a href="https://developer.apple.com/videos/play/wwdc2018/219/" target="_blank" rel="external">Session 219 - Image and Graphics Best Practices</a> 中，Apple 详细介绍了 Automatic Backing Store 的内容。</p>
+<h4 id="Auto-Layout"><a href="#Auto-Layout" class="headerlink" title="Auto Layout"></a>Auto Layout</h4><p>在 iOS 12 中，Auto Layout 有了巨大的变化，在默认情况下都会变得更快。在处理较基础的独立同层视图布局约束时，在原先随视图数量计算耗时线性增长的基础上进一步减小了耗时。而在计算相互依赖的同层视图布局约束、嵌套的视图布局约束时，iOS 12 将原先随视图数量计算耗时指数级增长优化至了线性增长。如下图所示：<br><img loading="lazy" src="/images/wwdc18-notes-what-is-new-in-cocoa-touch/3.png" alt="Auto Layout" width="710" height="670" style="--w:710;--r:1.0597"><br>在 <a href="https://developer.apple.com/videos/play/wwdc2018/220/" target="_blank" rel="external">Session 220 - High Performance Auto Layout</a> 中对此做了更详细的介绍。</p>
 <h3 id="Swiftification"><a href="#Swiftification" class="headerlink" title="Swiftification"></a>Swiftification</h3><p>在 Swift 4.2 中，让 UIKit 进一步 Swift 化，通过嵌套 Types/Constants/Functions，让 Swift 味更浓，用起来感觉更自然。如下：  </p>
 <ul>
 <li>Nested Constants:<ol>
@@ -420,426 +86,32 @@
 <li>Grouping<br>分组通知。默认即会使用分组通知，将同一个 App 的通知集合到一个组中。同时也可以设定自己 App 通知消息分组的规则。</li>
 <li>Settings<br>在 iOS 12 中，可以在通知页让用户设置是否开启或关闭消息推送。<br>关于通知部分的详情，可见 <a href="https://developer.apple.com/videos/play/wwdc2018/710/" target="_blank" rel="external">Session 710 - What’s New in User Notifications</a> 与 <a href="https://developer.apple.com/videos/play/wwdc2018/711/" target="_blank" rel="external">Session 711 - Using Grouped Notifications</a>。</li>
 </ul>
-<h3 id="Messages"><a href="#Messages" class="headerlink" title="Messages"></a>Messages</h3><p>在 iOS 12 中，可以将 Message 贴纸置入到 Camera 中。在 Info.plist 中可添加新的 key：<br><figure class="highlight swift"><table><tr><td class="gutter"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div></pre></td><td class="code"><pre><div class="line">&lt;key&gt;<span class="type">MSSupportedPresentationContexts</span>&lt;/key&gt;</div><div class="line">&lt;array&gt;</div><div class="line">&lt;string&gt;<span class="type">MSMessagesAppPresentationContextMessages</span>&lt;/string&gt;</div><div class="line">&lt;string&gt;<span class="type">MSMessagesAppPresentationContextMedia</span>&lt;/string&gt;</div><div class="line">&lt;/array&gt;</div></pre></td></tr></table></figure></p>
+<h3 id="Messages"><a href="#Messages" class="headerlink" title="Messages"></a>Messages</h3><p>在 iOS 12 中，可以将 Message 贴纸置入到 Camera 中。在 Info.plist 中可添加新的 key：<br><figure class="highlight swift"><div class="scroll"><table><tr><td class="gutter" aria-hidden="true"><pre><div class="line">1</div><div class="line">2</div><div class="line">3</div><div class="line">4</div><div class="line">5</div></pre></td><td class="code"><pre><div class="line">&lt;key&gt;<span class="type">MSSupportedPresentationContexts</span>&lt;/key&gt;</div><div class="line">&lt;array&gt;</div><div class="line">&lt;string&gt;<span class="type">MSMessagesAppPresentationContextMessages</span>&lt;/string&gt;</div><div class="line">&lt;string&gt;<span class="type">MSMessagesAppPresentationContextMedia</span>&lt;/string&gt;</div><div class="line">&lt;/array&gt;</div></pre></td></tr></table></div></figure></p>
 <h3 id="Automatic-Passwords-and-Security-Code-AutoFill"><a href="#Automatic-Passwords-and-Security-Code-AutoFill" class="headerlink" title="Automatic Passwords and Security Code AutoFill"></a>Automatic Passwords and Security Code AutoFill</h3><p>在 iOS 11 中，引入了自动输入密码功能，可以在 App 内快速输入已在 iCloud Keychain 中存储的密码。在 iOS 12 中，此功能做了进一步的改进，可以在 App 内保存密码到 iCloud Keychain，同时也可以在 App 给使用自动生成强密码功能。并且，如果应用后端对密码的格式有要求，也可以指定这些要求从而保证自动生成的密码符合规则。同时，iOS 12 中也带来了自动从信息中提取验证码，一键输入的功能。<br>关于自动密码与验证码输入详情，可见 <a href="https://developer.apple.com/videos/play/wwdc2018/204/" target="_blank" rel="external">Session 204 - Automatic Strong Passwords and Security Code AutoFill</a>。</p>
 <h3 id="Safe-Area"><a href="#Safe-Area" class="headerlink" title="Safe Area"></a>Safe Area</h3><p>通过适配 SafeAreaInsets 来适配不同形状、大小与内容布局格式的界面。主讲人呼吁开发者尽快适配 SafeArea。详细可见 <a href="https://developer.apple.com/videos/play/wwdc2018/235/" target="_blank" rel="external">Session 235 - UIKit: Apps for Every Size and Shape</a>。</p>
 <h2 id="Siri-shortcuts"><a href="#Siri-shortcuts" class="headerlink" title="Siri shortcuts"></a>Siri shortcuts</h2><p>Siri shortcuts 是 iOS 12 中带来的新功能。给 App 提供了在 Siri Suggestion 中展示信息、在 Apple Watch Siri 表盘中展示信息，定义出发 Siri shortcuts 语言关键词等能力。可以通过以下 API 来适配 Siri shortcut。</p>
 <h3 id="NSUserActivity"><a href="#NSUserActivity" class="headerlink" title="NSUserActivity"></a>NSUserActivity</h3><p>与 Handoff 和 Spotlight 通用的 API。适合要在 App 中打开某些具体内容的情况。为 UserActivity 设置 <code>eligibleForPrediction = true</code>。</p>
 <h3 id="Intents"><a href="#Intents" class="headerlink" title="Intents"></a>Intents</h3><p>提供最佳 shortcut 体验需要适配 intents，可以提供无需启动 app 即可运行、提供自定义的语音响应、自定义用户界面、定义预测场景等能力。<br>关于 Siri Shortcut 详情可见 <a href="https://developer.apple.com/videos/play/wwdc2018/211/" target="_blank" rel="external">Session 211 - Introduction to Siri Shortcuts</a> / <a href="https://developer.apple.com/videos/play/wwdc2018/214/" target="_blank" rel="external">Session 214 - Building for Voice with Siri Shortcuts</a> / <a href="https://developer.apple.com/videos/play/wwdc2018/217/" target="_blank" rel="external">Session 217 - Siri Shortcuts on the Siri Watch Face</a></p>
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <div>
-      
-        
-
-      
-    </div>
-
-    <footer class="post-footer">
-      
-
-      
-        
-      
-
-      
-        <div class="post-nav">
-          <div class="post-nav-next post-nav-item">
-            
-              <a href="/app-architecture-notes-2.html" rel="next" title="App Architecture 笔记 - 2">
-                <i class="fa fa-chevron-left"></i> App Architecture 笔记 - 2
-              </a>
-            
-          </div>
-
-          <span class="post-nav-divider"></span>
-
-          <div class="post-nav-prev post-nav-item">
-            
-              <a href="/wwdc18-notes-automatic-strong-passwords.html" rel="prev" title="WWDC18 Notes - Automatic Strong Passwords and Security Code AutoFill">
-                WWDC18 Notes - Automatic Strong Passwords and Security Code AutoFill <i class="fa fa-chevron-right"></i>
-              </a>
-            
-          </div>
-        </div>
-      
-
-      
-      
-    </footer>
-  </article>
-
-
-
-    <div class="post-spread">
-      
-    </div>
-  </div>
-
-
-          </div>
-          
-
-
-          
-  <div class="comments" id="comments">
-    
-      <div id="disqus_thread">
-        <noscript>
-          Please enable JavaScript to view the
-          <a href="https://disqus.com/?ref_noscript" target="_blank" rel="noopener">comments powered by Disqus.</a>
-        </noscript>
-      </div>
-    
-  </div>
-
-
-        </div>
-        
-          
-  
-  <div class="sidebar-toggle">
-    <div class="sidebar-toggle-line-wrap">
-      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
-    </div>
-  </div>
-
-  <aside id="sidebar" class="sidebar">
-    <div class="sidebar-inner">
-
-      
-
-      
-        <ul class="sidebar-nav motion-element">
-          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
-            文章目录
-          </li>
-          <li class="sidebar-nav-overview" data-target="site-overview">
-            站点概览
-          </li>
-        </ul>
-      
-
-      <section class="site-overview sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-          <img class="site-author-image" itemprop="image"
-               src="/images/avatar.png"
-               alt="Roc Zhang" />
-          <p class="site-author-name" itemprop="name">Roc Zhang</p>
-           
-              <p class="site-description motion-element" itemprop="description"></p>
-           
-        </div>
-        <nav class="site-state motion-element">
-
-          
-            <div class="site-state-item site-state-posts">
-              <a href="/archives">
-                <span class="site-state-item-count">24</span>
-                <span class="site-state-item-name">日志</span>
-              </a>
-            </div>
-          
-
-          
-            
-            
-            <div class="site-state-item site-state-categories">
-              <a href="/categories/index.html">
-                <span class="site-state-item-count">4</span>
-                <span class="site-state-item-name">分类</span>
-              </a>
-            </div>
-          
-
-          
-            
-            
-            <div class="site-state-item site-state-tags">
-              
-                <span class="site-state-item-count">2</span>
-                <span class="site-state-item-name">标签</span>
-              
-            </div>
-          
-
-        </nav>
-
-        
-          <div class="feed-link motion-element">
-            <a href="/atom.xml" rel="alternate">
-              <i class="fa fa-rss"></i>
-              RSS
-            </a>
-          </div>
-        
-
-        <div class="links-of-author motion-element">
-          
-            
-              <span class="links-of-author-item">
-                <a href="https://github.com/RocZhang9673" target="_blank" title="GitHub">
-                  
-                    <i class="fa fa-fw fa-github"></i>
-                  
-                  GitHub
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="https://twitter.com/roczhang9673" target="_blank" title="Twitter">
-                  
-                    <i class="fa fa-fw fa-twitter"></i>
-                  
-                  Twitter
-                </a>
-              </span>
-            
-              <span class="links-of-author-item">
-                <a href="http://weibo.com/u/3210801545" target="_blank" title="Weibo">
-                  
-                    <i class="fa fa-fw fa-weibo"></i>
-                  
-                  Weibo
-                </a>
-              </span>
-            
-          
-        </div>
-
-        
-        
-
-        
-        
-
-        
-
-
-      </section>
-
-      
-      <!--noindex-->
-        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
-          <div class="post-toc">
-
-            
-              
-            
-
-            
-              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Framework-Updates"><span class="nav-number">1.</span> <span class="nav-text">Framework Updates</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Performance"><span class="nav-number">1.1.</span> <span class="nav-text">Performance</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Scrolling"><span class="nav-number">1.1.1.</span> <span class="nav-text">Scrolling</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Memory"><span class="nav-number">1.1.2.</span> <span class="nav-text">Memory</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Auto-Layout"><span class="nav-number">1.1.3.</span> <span class="nav-text">Auto Layout</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Swiftification"><span class="nav-number">1.2.</span> <span class="nav-text">Swiftification</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#NSSecureCoding"><span class="nav-number">1.3.</span> <span class="nav-text">NSSecureCoding</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#API-Enhancements"><span class="nav-number">2.</span> <span class="nav-text">API Enhancements</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Notifications"><span class="nav-number">2.1.</span> <span class="nav-text">Notifications</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Messages"><span class="nav-number">2.2.</span> <span class="nav-text">Messages</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Automatic-Passwords-and-Security-Code-AutoFill"><span class="nav-number">2.3.</span> <span class="nav-text">Automatic Passwords and Security Code AutoFill</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Safe-Area"><span class="nav-number">2.4.</span> <span class="nav-text">Safe Area</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Siri-shortcuts"><span class="nav-number">3.</span> <span class="nav-text">Siri shortcuts</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#NSUserActivity"><span class="nav-number">3.1.</span> <span class="nav-text">NSUserActivity</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Intents"><span class="nav-number">3.2.</span> <span class="nav-text">Intents</span></a></li></ol></li></ol></div>
-            
-
-          </div>
-        </section>
-      <!--/noindex-->
-      
-
-      
-
-    </div>
-  </aside>
-
-
-        
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="footer-inner">
-        <div class="copyright" >
-  
-  &copy;  2016 - 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">Roc Zhang</span>
 </div>
-
-
-<div class="powered-by">
-  由 <a class="theme-link" href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 强力驱动
-</div>
-
-<div class="theme-info">
-  主题 -
-  <a class="theme-link" href="https://github.com/iissnan/hexo-theme-next" target="_blank" rel="noopener">
-    NexT.Mist
-  </a>
-</div>
-
-
-        
-
-        
-      </div>
-    </footer>
-
-    
-      <div class="back-to-top">
-        <i class="fa fa-arrow-up"></i>
-        
-      </div>
-    
-
+    </div>
   </div>
-
-  
-
-<script type="text/javascript">
-  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
-    window.Promise = null;
-  }
-</script>
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-  
-  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
-
-  
-  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
-
-  
-  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
-
-  
-  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
-
-  
-  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/utils.js?v=5.1.0"></script>
-
-  <script type="text/javascript" src="/js/src/motion.js?v=5.1.0"></script>
-
-
-
-  
-  
-
-  
-  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.0"></script>
-<script type="text/javascript" src="/js/src/post-details.js?v=5.1.0"></script>
-
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.0"></script>
-
-
-
-  
-
-
-  
-
-    
-      <script id="dsq-count-scr" src="https://roczhang.disqus.com/count.js" async></script>
-    
-
-    
-      <script type="text/javascript">
-        var disqus_config = function () {
-          this.page.url = 'http://www.roczhang.com/wwdc18-notes-what-is-new-in-cocoa-touch.html';
-          this.page.identifier = 'wwdc18-notes-what-is-new-in-cocoa-touch.html';
-          this.page.title = 'WWDC18 Notes - What\'s New in Cocoa Touch';
-        };
-        var d = document, s = d.createElement('script');
-        s.src = 'https://roczhang.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', '' + +new Date());
-        (d.head || d.body).appendChild(s);
-      </script>
-    
-
-  
-
-
-
-
-	
-
-
-
-
-
-  
-    
-    <script>
-      var cloudTieConfig = {
-        url: document.location.href, 
-        sourceId: "",
-        productKey: "a79c1aa145ae437d8c58e9e10aa1c84a",
-        target: "cloud-tie-wrapper"
-      };
-    </script>
-    <script src="https://img1.ws.126.net/f2e/tie/yun/sdk/loader.js"></script>
-  
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-  
-
-  
-
-  
-
+</article>
+<nav class="ends" aria-label="More posts"><a class="near old" href="/app-architecture-notes-2.html"><span class="stamp" aria-hidden="true"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a2e1a" d="M10 1h2v1h-2zM9 2h1v1h-1zM12 2h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM2 6h27v1h-27zM1 7h1v1h-1zM29 7h1v1h-1zM1 8h1v1h-1zM29 8h1v1h-1zM1 9h1v1h-1zM29 9h1v1h-1zM1 10h1v1h-1zM29 10h1v1h-1zM29 11h1v1h-1zM29 12h1v1h-1zM8 13h21v1h-21zM16 14h1v1h-1zM16 15h1v1h-1zM16 16h1v1h-1zM7 17h1v1h-1zM16 17h1v1h-1zM7 18h1v1h-1zM16 18h1v1h-1zM7 19h9v1h-9zM7 20h1v1h-1zM14 20h1v1h-1zM7 21h1v1h-1zM14 21h1v1h-1zM7 22h1v1h-1zM14 22h1v1h-1zM7 23h1v1h-1zM14 23h1v1h-1zM7 24h1v1h-1zM14 24h1v1h-1zM7 25h1v1h-1zM14 25h1v1h-1z"/><path fill="#ffc21a" d="M10 2h1v1h-1zM10 3h1v1h-1zM10 4h2v1h-2zM10 5h2v1h-2zM19 7h10v1h-10zM2 8h1v1h-1zM6 8h3v1h-3zM14 8h3v1h-3zM22 8h3v1h-3zM2 9h1v1h-1zM5 9h2v1h-2zM8 9h2v1h-2zM13 9h2v1h-2zM16 9h2v1h-2zM21 9h2v1h-2zM24 9h2v1h-2zM9 10h2v1h-2zM12 10h2v1h-2zM17 10h2v1h-2zM20 10h2v1h-2zM25 10h2v1h-2zM10 11h3v1h-3zM18 11h3v1h-3zM26 11h2v1h-2zM8 14h7v1h-7zM8 15h2v1h-2zM14 15h1v1h-1zM8 16h2v1h-2zM14 16h1v1h-1zM8 17h2v1h-2zM14 17h1v1h-1zM8 20h3v1h-3zM8 21h1v1h-1zM10 21h2v1h-2zM8 22h1v1h-1zM11 22h2v1h-2zM8 23h2v1h-2zM12 23h1v1h-1zM8 24h3v1h-3zM8 25h1v1h-1zM10 25h2v1h-2z"/><path fill="#d98a00" d="M11 2h1v1h-1zM11 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM3 8h3v1h-3zM9 8h5v1h-5zM17 8h5v1h-5zM25 8h4v1h-4zM3 9h2v1h-2zM7 9h1v1h-1zM10 9h3v1h-3zM15 9h1v1h-1zM18 9h3v1h-3zM23 9h1v1h-1zM26 9h3v1h-3zM7 10h2v1h-2zM11 10h1v1h-1zM14 10h3v1h-3zM19 10h1v1h-1zM22 10h3v1h-3zM27 10h2v1h-2zM8 11h2v1h-2zM13 11h5v1h-5zM21 11h5v1h-5zM28 11h1v1h-1zM8 12h21v1h-21zM15 14h1v1h-1zM15 15h1v1h-1zM15 16h1v1h-1zM15 17h1v1h-1zM8 18h8v1h-8zM11 20h3v1h-3zM9 21h1v1h-1zM12 21h2v1h-2zM9 22h2v1h-2zM13 22h1v1h-1zM10 23h2v1h-2zM13 23h1v1h-1zM11 24h3v1h-3zM9 25h1v1h-1zM12 25h2v1h-2z"/><path fill="#55595c" d="M7 3h2v1h-2zM13 3h3v1h-3zM5 4h2v1h-2zM16 4h3v1h-3zM3 5h2v1h-2zM19 5h3v1h-3zM2 10h5v1h-5zM1 11h1v1h-1zM7 11h1v1h-1zM1 12h1v1h-1zM7 12h1v1h-1zM1 13h1v1h-1zM7 13h1v1h-1zM1 14h1v1h-1zM7 14h1v1h-1zM24 14h1v1h-1zM1 15h1v1h-1zM7 15h1v1h-1zM24 15h1v1h-1zM1 16h1v1h-1zM7 16h1v1h-1zM24 16h1v1h-1zM2 17h5v1h-5zM24 17h1v1h-1zM23 18h3v1h-3zM22 19h1v1h-1zM26 19h1v1h-1zM5 26h12v1h-12zM4 27h1v1h-1zM17 27h1v1h-1zM4 28h1v1h-1zM17 28h1v1h-1zM5 29h12v1h-12z"/><path fill="#ffe48a" d="M9 4h1v1h-1zM9 5h1v1h-1zM2 7h17v1h-17z"/><path fill="#ffffff" d="M2 11h3v1h-3zM10 15h2v1h-2zM10 16h1v1h-1zM5 27h6v1h-6z"/><path fill="#d1d3d5" d="M5 11h1v1h-1zM2 12h4v1h-4zM2 13h4v1h-4zM2 14h4v1h-4zM2 15h4v1h-4zM11 27h6v1h-6z"/><path fill="#979fa5" d="M6 11h1v1h-1zM6 12h1v1h-1zM6 13h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM2 16h5v1h-5zM5 28h12v1h-12z"/><path fill="#8cc8ff" d="M12 15h2v1h-2zM11 16h3v1h-3zM10 17h4v1h-4z"/><path fill="#8f2600" d="M20 20h9v1h-9zM19 21h1v1h-1zM29 21h1v1h-1zM19 22h1v1h-1zM29 22h1v1h-1zM19 23h1v1h-1zM29 23h1v1h-1zM19 24h1v1h-1zM29 24h1v1h-1zM19 25h1v1h-1zM29 25h1v1h-1zM19 26h1v1h-1zM29 26h1v1h-1zM19 27h1v1h-1zM29 27h1v1h-1zM20 28h9v1h-9z"/><path fill="#ff8a4c" d="M20 21h8v1h-8z"/><path fill="#c43a00" d="M28 21h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM28 22h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM20 27h9v1h-9z"/><path fill="#ff5000" d="M20 22h2v1h-2zM23 22h2v1h-2zM26 22h2v1h-2zM20 23h2v1h-2zM23 23h2v1h-2zM26 23h2v1h-2zM20 24h2v1h-2zM23 24h2v1h-2zM26 24h2v1h-2zM20 25h2v1h-2zM23 25h2v1h-2zM26 25h2v1h-2zM20 26h2v1h-2zM23 26h2v1h-2zM26 26h2v1h-2z"/></svg></span><span class="txt"><small><svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 2h2v1h-2zM3 3h3v1h-3zM2 4h3v1h-3zM1 5h10v1h-10zM1 6h10v1h-10zM2 7h3v1h-3zM3 8h3v1h-3zM4 9h2v1h-2z"/></svg>Previous</small><b><span lang="zh-Hans">App Architecture 笔记 <span class="nb">- 2</span></span></b><span>2018.05.30</span></span></a><a class="near new" href="/wwdc18-notes-automatic-strong-passwords.html"><span class="stamp" aria-hidden="true"><svg class="px" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#55595c" d="M13 3h5v1h-5zM11 4h2v1h-2zM18 4h2v1h-2zM10 5h1v1h-1zM20 5h1v1h-1zM9 6h1v1h-1zM21 6h1v1h-1zM8 7h1v1h-1zM13 7h5v1h-5zM22 7h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM19 10h1v1h-1zM23 10h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM19 11h1v1h-1zM23 11h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1z"/><path fill="#ffffff" d="M13 4h3v1h-3zM11 5h2v1h-2zM10 6h1v1h-1zM9 7h1v1h-1zM9 8h1v1h-1zM8 9h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM8 12h1v1h-1z"/><path fill="#d1d3d5" d="M16 4h2v1h-2zM13 5h7v1h-7zM11 6h2v1h-2zM10 7h2v1h-2zM18 7h2v1h-2zM10 8h1v1h-1zM19 8h2v1h-2zM9 9h1v1h-1zM20 9h1v1h-1zM9 10h1v1h-1zM20 10h1v1h-1zM9 11h1v1h-1zM20 11h1v1h-1zM9 12h1v1h-1zM20 12h1v1h-1z"/><path fill="#979fa5" d="M13 6h8v1h-8zM12 7h1v1h-1zM20 7h2v1h-2zM11 8h1v1h-1zM21 8h1v1h-1zM10 9h1v1h-1zM21 9h2v1h-2zM10 10h1v1h-1zM21 10h2v1h-2zM10 11h1v1h-1zM21 11h2v1h-2zM10 12h1v1h-1zM21 12h2v1h-2z"/><path fill="#5a2e1a" d="M6 13h19v1h-19zM5 14h1v1h-1zM25 14h1v1h-1zM4 15h1v1h-1zM26 15h1v1h-1zM3 16h1v1h-1zM14 16h3v1h-3zM27 16h1v1h-1zM3 17h1v1h-1zM13 17h5v1h-5zM27 17h1v1h-1zM3 18h1v1h-1zM13 18h5v1h-5zM27 18h1v1h-1zM3 19h1v1h-1zM13 19h5v1h-5zM27 19h1v1h-1zM3 20h1v1h-1zM14 20h3v1h-3zM27 20h1v1h-1zM3 21h1v1h-1zM14 21h3v1h-3zM27 21h1v1h-1zM3 22h1v1h-1zM14 22h3v1h-3zM27 22h1v1h-1zM3 23h1v1h-1zM27 23h1v1h-1zM3 24h1v1h-1zM6 24h2v1h-2zM10 24h2v1h-2zM14 24h2v1h-2zM18 24h2v1h-2zM22 24h2v1h-2zM27 24h1v1h-1zM3 25h1v1h-1zM6 25h2v1h-2zM10 25h2v1h-2zM14 25h2v1h-2zM18 25h2v1h-2zM22 25h2v1h-2zM27 25h1v1h-1zM3 26h1v1h-1zM27 26h1v1h-1zM4 27h1v1h-1zM26 27h1v1h-1zM5 28h1v1h-1zM25 28h1v1h-1zM6 29h19v1h-19z"/><path fill="#ffe48a" d="M6 14h2v1h-2zM11 14h9v1h-9zM4 16h1v1h-1zM4 17h1v1h-1zM4 18h1v1h-1zM4 19h1v1h-1zM4 20h1v1h-1zM17 20h1v1h-1zM4 21h1v1h-1zM17 21h1v1h-1zM17 22h1v1h-1z"/><path fill="#d98a00" d="M8 14h3v1h-3zM20 14h3v1h-3zM25 15h1v1h-1zM25 16h2v1h-2zM25 17h2v1h-2zM25 18h2v1h-2zM25 19h2v1h-2zM25 20h2v1h-2zM25 21h2v1h-2zM25 22h2v1h-2zM25 23h2v1h-2zM25 24h2v1h-2zM25 25h2v1h-2zM25 26h2v1h-2zM5 27h21v1h-21zM6 28h19v1h-19z"/><path fill="#ffc21a" d="M23 14h2v1h-2zM5 15h20v1h-20zM5 16h9v1h-9zM17 16h8v1h-8zM5 17h8v1h-8zM18 17h7v1h-7zM5 18h8v1h-8zM18 18h7v1h-7zM5 19h8v1h-8zM18 19h7v1h-7zM5 20h9v1h-9zM18 20h7v1h-7zM5 21h9v1h-9zM18 21h7v1h-7zM4 22h10v1h-10zM18 22h7v1h-7zM4 23h21v1h-21zM4 24h2v1h-2zM8 24h2v1h-2zM12 24h2v1h-2zM16 24h2v1h-2zM20 24h2v1h-2zM24 24h1v1h-1zM4 25h2v1h-2zM8 25h2v1h-2zM12 25h2v1h-2zM16 25h2v1h-2zM20 25h2v1h-2zM24 25h1v1h-1zM4 26h21v1h-21z"/></svg></span><span class="txt"><small>Next<svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M6 2h2v1h-2zM6 3h3v1h-3zM7 4h3v1h-3zM1 5h10v1h-10zM1 6h10v1h-10zM7 7h3v1h-3zM6 8h3v1h-3zM6 9h2v1h-2z"/></svg></small><b><span lang="en">WWDC18 Notes - Automatic Strong Passwords and Security Code AutoFill</span></b><span>2018.06.14</span></span></a></nav>
+<section class="part talk" id="comments"><h2>Comments</h2><div>
+  <p class="note" role="status"><noscript>Comments need JavaScript.</noscript></p>
+  <div id="disqus_thread" data-site="roczhang" data-id="wwdc18-notes-what-is-new-in-cocoa-touch.html" data-url="http://www.roczhang.com/wwdc18-notes-what-is-new-in-cocoa-touch.html" data-title="WWDC18 Notes - What's New in Cocoa Touch"></div>
+</div></section>
+</main>
+<div class="scrub off" aria-hidden="true"></div>
+<dialog class="zoom"><img alt=""><button class="btn" type="button"><svg class="glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 2h2v1h-2zM8 2h2v1h-2zM2 3h3v1h-3zM7 3h3v1h-3zM3 4h6v1h-6zM4 5h4v1h-4zM4 6h4v1h-4zM3 7h6v1h-6zM2 8h3v1h-3zM7 8h3v1h-3zM2 9h2v1h-2zM8 9h2v1h-2z"/></svg><span>Close</span></button></dialog>
+
+<footer class="spec">
+  <div><p class="name">Roc Zhang’s Blog</p></div>
+  <div><h2>Categories</h2><ul><li><a href="/archives/#life">Life</a> 16</li><li><a href="/archives/#code">Code</a> 6</li><li><a href="/archives/#design">Design</a> 1</li><li><a href="/archives/#product">Product</a> 1</li></ul></div>
+  <div><h2>So far</h2><ul><li>24 posts</li><li>51,153 words</li><li>81 photos</li><li>2016.08.14 – 2026.12.23</li></ul></div>
+  <div class="out"><h2>Links</h2><ul><li><a href="/me/">About</a></li><li><a href="https://github.com/RocZhang9673">GitHub</a></li><li><a href="https://twitter.com/roczhang9673">Twitter</a></li><li><a href="http://weibo.com/u/3210801545">Weibo</a></li><li><a href="/atom.xml">RSS</a></li></ul></div>
+  <p class="copy"><span>© 2016 – 2026 Roc Zhang</span><button type="button" id="motion" aria-pressed="true" hidden>Animation: <b>on</b></button></p>
+</footer>
+<script type="module" src="/assets/post.js"></script>
 </body>
 </html>

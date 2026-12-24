@@ -1,0 +1,21 @@
+/* The Chinese title font is linked from each page by lib/pages.mjs, with just the characters the titles use. */
+/* 1. Display + labels. Bai Jamjuree, OFL, ~12 KB per weight. */
+@font-face{font-family:"Kit";font-weight:300;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bai-jamjuree@5.3.1/files/bai-jamjuree-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Kit";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bai-jamjuree@5.3.1/files/bai-jamjuree-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Kit";font-weight:500;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bai-jamjuree@5.3.1/files/bai-jamjuree-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Kit";font-weight:600;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bai-jamjuree@5.3.1/files/bai-jamjuree-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+/* 2. Same files, but Chinese punctuation (middle dot, em dash, curly double quotes, ellipsis) is left to the Han font. */
+@font-face{font-family:"Kit Text";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bai-jamjuree@5.3.1/files/bai-jamjuree-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+2009-200B,U+2010-2013,U+2019,U+2022,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Kit Text";font-weight:600;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bai-jamjuree@5.3.1/files/bai-jamjuree-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+2009-200B,U+2010-2013,U+2019,U+2022,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Kit Text";font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bai-jamjuree@5.3.1/files/bai-jamjuree-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+2009-200B,U+2010-2013,U+2019,U+2022,U+20AC,U+2122,U+2212}
+/* 3. Han for titles: true PingFang Light by PostScript name (CSS weight 300 on the family gives Thin in Chromium). */
+@font-face{font-family:"Kit Han";font-weight:300;src:local("PingFangSC-Light"),local("NotoSansCJKsc-Light"),local("SourceHanSansSC-Light");size-adjust:92%;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Kit Han";font-weight:400;src:local("PingFangSC-Regular"),local("NotoSansCJKsc-Regular"),local("SourceHanSansSC-Regular");size-adjust:92%;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+
+:root{
+  --f-display:"Kit","Kit Han","Noto Sans SC","PingFang SC","Microsoft YaHei Light","Microsoft YaHei",sans-serif;
+  --f-title:"Kit","Kit Han","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-label:"Kit","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --f-body:"Kit Text","PingFang SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  --f-code:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
