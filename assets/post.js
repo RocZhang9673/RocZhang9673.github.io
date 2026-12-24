@@ -6,13 +6,14 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const EYE = 96; // where the reader is taken to be: just under the top of the window, where links land
 const prose = $('.prose'), rail = $('.rail'), inner = $('.rail .in'), scrub = $('.scrub');
 
-/* images: zoom, and an honest placeholder when a host is gone */
+/* images: zoom, and an honest placeholder when a host is gone. The page shows a light copy; the zoom starts with it and goes on to the original */
 const zoom = $('.zoom'); let from;
 $$('.prose img, .intro img').forEach(img => {
   const lost = () => { const d = document.createElement('span'); d.className = 'lost'; d.lang = 'en'; d.textContent = 'This image is gone'; img.replaceWith(d); };
   if (img.complete && !img.naturalWidth) lost(); else img.addEventListener('error', lost);
   if (!img.closest('a')) {
-    const open = () => { const big = $('img', zoom); big.src = img.src; big.alt = img.alt; zoom.setAttribute('aria-label', img.alt || 'Image'); zoom.showModal(); from = img; };
+    const open = () => { const big = $('img', zoom), { full } = img.dataset; big.src = img.currentSrc || img.src; big.alt = img.alt; big.style.cssText = img.style.cssText; zoom.setAttribute('aria-label', img.alt || 'Image'); zoom.showModal(); from = img;
+      if (full) { const o = new Image(); o.src = full; o.decode().then(() => { if (from === img) big.src = o.src; }, () => {}); } };
     img.tabIndex = 0; img.lang = 'en'; img.setAttribute('role', 'button'); img.setAttribute('aria-label', 'Enlarge image' + (img.alt ? ': ' + img.alt : ''));
     img.addEventListener('click', open);
     img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });

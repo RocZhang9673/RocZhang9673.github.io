@@ -1,6 +1,7 @@
 // The departures board. Every character sits in its own window and turns through others until it is right.
 // The real text stays in the page (selectable, readable, correctly spaced); the reels lie exactly over it
-// for about a second and are then thrown away.
+// for about a second and are then thrown away. Their characters are drawn by the stylesheet (data-c), so that
+// nothing that reads the page meanwhile, like a search engine, takes them for the title.
 const UP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', SETS = [UP, UP.toLowerCase(), '0123456789'];
 export const HAN = '跨越大二下一我的设计学习之旅适配指南故事三笔记四中模式'; // from the titles themselves; build.mjs adds them to the title font
 const isHan = c => /[\u3400-\u9fff]/.test(c);
@@ -42,9 +43,9 @@ export function roll(el, { from = '', turns = 7, step = 52, spread = 34, longest
     const was = old[i] ?? '', cell = document.createElement('i');
     if ('（《「『【〈'.includes(ch)) cell.className = 'right'; // the browser trims the empty half in front of an opening bracket
     cell.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${L}px;line-height:${L}px`; reels.append(cell);
-    if (was === ch) { const b = document.createElement('b'); b.textContent = ch; cell.append(b); return; }
+    if (was === ch) { const b = document.createElement('b'); b.dataset.c = ch; cell.append(b); return; }
     const n = Math.max(2, turns - 1 + (i * 5 + 3) % 4), reel = document.createElement('span');
-    for (let j = 0; j <= n; j++) { const b = document.createElement('b'); b.textContent = j === n ? ch : j ? before(ch, n - j, i) : was; b.style.top = -j * P + 'px'; reel.append(b); }
+    for (let j = 0; j <= n; j++) { const b = document.createElement('b'); b.dataset.c = j === n ? ch : j ? before(ch, n - j, i) : was; b.style.top = -j * P + 'px'; reel.append(b); }
     cell.append(reel);
     // each turn is a small push and a stop; the last ones take longer, as if the motor lets go
     const times = Array.from({ length: n }, (_, j) => step * (j > n - 3 ? 1.35 + (j - n + 3) * .5 : 1)), total = times.reduce((a, b) => a + b, 0);

@@ -35,10 +35,11 @@ function show(i, turning = true) {
   f.o.textContent = p.o; f.o.lang = /[\u3400-\u9fff]/.test(p.o) ? 'zh-Hans' : 'en';
   go.href = display.href = p.h; go.removeAttribute('aria-disabled'); picture.show(p.k, p.g); fit();
 }
-// a title of two lines leaves room for one line of the opening
+// a long title leaves room for one line of the opening
 function fit() {
   const box = $('.words').getBoundingClientRect(), L = parseFloat(getComputedStyle(f.o).lineHeight);
-  f.o.style.webkitLineClamp = box.height ? Math.max(1, Math.min(2, Math.floor((box.bottom - f.o.getBoundingClientRect().top + 2) / L))) : '';
+  const end = box.height ? box.bottom : display.getBoundingClientRect().bottom - 8; // on phones the words have no box of their own
+  f.o.style.webkitLineClamp = Math.max(1, Math.min(2, Math.floor((end - f.o.getBoundingClientRect().top + 2) / L)));
 }
 function showSilent(y) { // nothing was written: an empty screen, only the years go by
   if (!f.t.classList.contains('year')) { f.t.classList.add('year'); f.d.textContent = f.c.textContent = f.n.textContent = ''; f.o.textContent = 'No posts'; f.o.lang = 'en'; picture.show(null); }
